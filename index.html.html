@@ -1,0 +1,3624 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সাটিরপাড়া সরকারি প্রাথমিক বিদ্যালয় — ভর্তি ও ব্যবস্থাপনা সিস্টেম ২০২৭</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0.8cm 1cm 1.1cm 1cm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Kalpurush", "SolaimanLipi", "Noto Sans Bengali", Arial, sans-serif;
+    background: #eef2f5;
+    color: #111827;
+    font-size: 13px;
+    line-height: 1.42;
+    padding-bottom: 64px;
+  }
+
+  /* Dedicated Login & Role Menu Screen */
+  #authOverlay {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px 76px;
+    background: linear-gradient(135deg, #064e3b 0%, #0f3d2e 55%, #134e4a 100%);
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 22px 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    border-top: 5px solid #f59e0b;
+  }
+
+  .auth-header {
+    text-align: center;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+  }
+
+  .auth-header img {
+    width: 56px;
+    height: 60px;
+    object-fit: contain;
+    margin: 0 auto 6px;
+    display: block;
+  }
+
+  .auth-header h1 {
+    font-size: 18px;
+    color: #064e3b;
+    font-weight: 700;
+  }
+
+  .auth-header p {
+    font-size: 12px;
+    color: #4b5563;
+    margin-top: 2px;
+  }
+
+  /* 3 Requested Login Page Menus */
+  .login-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 540px) {
+    .login-menu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .login-menu-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #111827;
+    padding: 8px 8px;
+    border-radius: 6px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .login-menu-btn:hover {
+    border-color: #0f3d2e;
+    background: #ecfdf5;
+  }
+
+  .login-menu-btn.active {
+    background: #0f3d2e;
+    color: #ffffff;
+    border-color: #064e3b;
+    box-shadow: 0 4px 10px rgba(15, 61, 46, 0.22);
+  }
+
+  .login-menu-title {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .login-menu-sub {
+    font-size: 10.5px;
+    opacity: 0.85;
+  }
+
+  .auth-sub-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    background: #f3f4f6;
+    padding: 4px;
+    border-radius: 6px;
+  }
+
+  .auth-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #374151;
+  }
+
+  .auth-tab.active {
+    background: #065f46;
+    color: #ffffff;
+  }
+
+  .role-info-box {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    color: #064e3b;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .role-info-box.admin-note {
+    background: #fffbeb;
+    border-color: #fcd34d;
+    color: #78350f;
+  }
+
+  .auth-form-group {
+    margin-bottom: 11px;
+  }
+
+  .auth-form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #1f2937;
+  }
+
+  .auth-form-group input,
+  .auth-form-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #9ca3af;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    background: #f9fafb;
+  }
+
+  .auth-form-group input:focus,
+  .auth-form-group select:focus {
+    border-color: #0f3d2e;
+    background: #ffffff;
+  }
+
+  .auth-submit {
+    width: 100%;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 5px;
+    background: #0f3d2e;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  .auth-submit:hover {
+    background: #064e3b;
+  }
+
+  .auth-msg {
+    margin-top: 10px;
+    font-size: 12px;
+    text-align: center;
+    min-height: 18px;
+    font-weight: 600;
+  }
+
+  .auth-msg.error {
+    color: #dc2626;
+  }
+
+  .auth-msg.success {
+    color: #059669;
+  }
+
+  /* Main App Container */
+  #appShell {
+    display: none;
+  }
+
+  .toolbar {
+    max-width: 1240px;
+    margin: 12px auto 8px;
+    background: #0f3d2e;
+    color: #ffffff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .toolbar-title {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .toolbar-user {
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-left: 6px;
+    display: inline-block;
+  }
+
+  .role-badge-admin {
+    background: #f59e0b !important;
+    color: #111827 !important;
+    font-weight: 700;
+  }
+
+  .role-badge-user {
+    background: #10b981 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .btn:hover {
+    opacity: 0.92;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-home {
+    background: #10b981;
+    color: #ffffff;
+  }
+
+  .btn-save {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  .btn-edit-page {
+    background: #8b5cf6;
+    color: #ffffff;
+  }
+
+  .btn-edit-student {
+    background: #0ea5e9;
+    color: #ffffff;
+  }
+
+  .btn-pdf {
+    background: #f59e0b;
+    color: #111827;
+  }
+
+  .btn-print {
+    background: #14b8a6;
+    color: #ffffff;
+  }
+
+  .btn-users {
+    background: #f97316;
+    color: #ffffff;
+  }
+
+  .btn-reset {
+    background: #ef4444;
+    color: #ffffff;
+  }
+
+  .btn-logout {
+    background: #374151;
+    color: #ffffff;
+  }
+
+  .btn-sm {
+    padding: 3px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+  }
+
+  .btn-row-edit {
+    background: #0284c7;
+    color: #ffffff;
+  }
+
+  .btn-row-del {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  /* Home Page & List Views Container */
+  .portal-container {
+    max-width: 1240px;
+    margin: 0 auto 20px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 18px 20px;
+  }
+
+  .portal-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+
+  .portal-banner h2 {
+    font-size: 17px;
+    color: #064e3b;
+    font-weight: 700;
+  }
+
+  .portal-banner p {
+    font-size: 12px;
+    color: #374151;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  /* হোমপেইজের দৃশ্যমান মেনুগুলো ১ থেকে স্বয়ংক্রিয় সিরিয়ালে */
+  #homeMenuGrid { counter-reset: home-menu-counter; }
+  #homeMenuGrid > .menu-card:not([style*="display:none"])::before {
+    counter-increment: home-menu-counter;
+    content: counter(home-menu-counter, decimal) ".";
+    display: inline-block;
+    color: #0f766e;
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  .menu-card {
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f3d2e;
+    border-radius: 6px;
+    padding: 12px 14px;
+    background: #f9fafb;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .menu-card.admin-card {
+    border-left-color: #f97316;
+    background: #fff7ed;
+  }
+
+  .menu-card:hover {
+    background: #ecfdf5;
+    border-color: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  }
+
+  .menu-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #064e3b;
+  }
+
+  .menu-card-sub {
+    font-size: 11.5px;
+    color: #4b5563;
+  }
+
+  .menu-card-badge {
+    align-self: flex-start;
+    background: #0f3d2e;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .view-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #0f3d2e;
+  }
+
+  .view-header h3 {
+    font-size: 16px;
+    color: #064e3b;
+    font-weight: 700;
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .data-table th,
+  .data-table td {
+    border: 1px solid #9ca3af;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .data-table th {
+    background: #e5e7eb;
+    color: #111827;
+    font-weight: 700;
+  }
+
+  .data-table tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+
+  .action-cell {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  /* User Management Panel Cards */
+  .user-mgmt-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .user-mgmt-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .user-form-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 14px;
+    background: #f8fafc;
+  }
+
+  .user-form-box h4 {
+    font-size: 14px;
+    color: #064e3b;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 6px;
+  }
+
+  .three-dot-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .btn-three-dot {
+    background: #0f3d2e;
+    color: #ffffff;
+    border: 1px solid #064e3b;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+
+  .btn-three-dot:hover {
+    background: #064e3b;
+  }
+
+  .three-dot-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    min-width: 195px;
+    background: #ffffff;
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+    z-index: 200;
+    padding: 4px 0;
+    text-align: left;
+  }
+
+  .three-dot-menu.open {
+    display: block;
+  }
+
+  .three-dot-item {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 7px 12px;
+    text-align: left;
+    font-family: Arial, "Kalpurush", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #111827;
+    cursor: pointer;
+  }
+
+  .three-dot-item:hover {
+    background: #ecfdf5;
+    color: #064e3b;
+  }
+
+  #excelImportInput {
+    display: none;
+  }
+
+  .status-banner {
+    max-width: 210mm;
+    margin: 0 auto 8px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .status-banner.info {
+    display: flex;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e40af;
+  }
+
+  .status-banner.editing {
+    display: flex;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+  }
+
+  /* Admission Form Sheet (A4) */
+  .sheet {
+    width: 210mm;
+    margin: 0 auto 20px;
+    background: #ffffff;
+    padding: 0.8cm 1cm 1.1cm 1cm;
+    border: 1.5px solid #1f2937;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  #page1, #page2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 276mm;
+  }
+
+  .page-break-2 {
+    page-break-before: always;
+    break-before: page;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 2px dashed #9ca3af;
+  }
+
+  /* Header Section */
+  .form-header {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) 104px;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 2.5px solid #0f3d2e;
+    padding-bottom: 7px;
+    margin-bottom: 7px;
+    position: relative;
+  }
+
+  .logo-box {
+    width: 86px;
+    height: 94px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background: #ffffff;
+    text-align: center;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .school-info {
+    text-align: center;
+  }
+
+  .form-badge {
+    display: inline-block;
+    background: #d1fae5;
+    color: #000000;
+    border: 1px solid #0f3d2e;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 2px 14px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+
+  #editableFormBadge {
+    color: #000000 !important;
+  }
+
+  .school-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #064e3b;
+    line-height: 1.2;
+  }
+
+  .school-meta {
+    font-size: 11.5px;
+    color: #1f2937;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .school-address {
+    font-size: 11.5px;
+    color: #374151;
+  }
+
+  .photo-box {
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+    height: 112px;
+    min-height: 112px;
+    max-height: 112px;
+    flex-shrink: 0;
+    justify-self: end;
+    align-self: center;
+    border: 1.5px dashed #374151;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3px;
+    background: #f9fafb;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .photo-placeholder {
+    font-size: 10.5px;
+    color: #4b5563;
+    line-height: 1.25;
+  }
+
+  .photo-placeholder strong {
+    display: block;
+    font-size: 11.5px;
+    color: #111827;
+    margin-bottom: 2px;
+  }
+
+  #photoInput {
+    display: none;
+  }
+
+  /* Admission Class & Session Strip */
+  .admission-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-bottom: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .inline-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  /* Section Styling */
+  .section {
+    margin-bottom: 7px;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #page1 .section:last-child,
+  #page2 .section:last-child {
+    margin-bottom: 0;
+  }
+
+  #secFamily {
+    flex: 1 1 auto;
+  }
+
+  #secFamily .section-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #secHealth {
+    flex: 1 1 auto;
+  }
+
+  #secHealth .section-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .section-title {
+    background: #e5e7eb;
+    color: #111827;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-bottom: 1px solid #9ca3af;
+  }
+
+  .section-body {
+    padding: 7px 10px;
+  }
+
+  .field-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 6px;
+  }
+
+  .field-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .field-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .field-label {
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 12.5px;
+  }
+
+  .sheet input[type="text"],
+  .sheet input[type="number"],
+  .sheet input[placeholder="DD/MM/YYYY"],
+  .sheet input[type="tel"],
+  .sheet select {
+    font-family: inherit;
+    font-size: 12.5px;
+    padding: 2px 6px;
+    border: none;
+    border-bottom: 1px dotted #4b5563;
+    background: transparent;
+    color: #111827;
+    outline: none;
+    min-width: 40px;
+  }
+
+  .sheet input[placeholder="DD/MM/YYYY"].dob-field {
+    min-width: 155px;
+    width: 165px;
+    padding-right: 4px;
+    flex: 0 0 auto;
+  }
+
+  .sheet input[type="text"]:focus,
+  .sheet input[type="number"]:focus,
+  .sheet input[placeholder="DD/MM/YYYY"]:focus,
+  .sheet input[type="tel"]:focus,
+  .sheet select:focus {
+    border-bottom: 1.5px solid #0f3d2e;
+    background: #f0fdf4;
+  }
+
+  .page-editable-highlight {
+    background: #fef9c3 !important;
+    outline: 1.5px dashed #d97706 !important;
+    border-radius: 3px;
+  }
+
+  .single-line-input {
+    flex: 1 1 auto;
+    width: 100%;
+    white-space: nowrap;
+  }
+
+  .w-full {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .w-xs {
+    width: 52px;
+  }
+
+  .w-sm {
+    width: 68px;
+  }
+
+  .w-md {
+    width: 115px;
+  }
+
+  .w-lg {
+    width: 175px;
+  }
+
+  .check-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .address-block {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .address-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #064e3b;
+    margin-bottom: 4px;
+  }
+
+  .sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .sheet th, .sheet td {
+    border: 1px solid #9ca3af;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .sheet th {
+    background: #f3f4f6;
+    font-weight: 700;
+  }
+
+  #page2 .section {
+    margin-bottom: 5px;
+  }
+
+  #page2 .section-body {
+    padding: 5px 9px;
+  }
+
+  #page2 .field-row {
+    margin-bottom: 4px;
+  }
+
+  #page2 th, #page2 td {
+    padding: 2.5px 6px;
+  }
+
+  .sig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .sig-line {
+    border-top: 1px solid #374151;
+    padding-top: 4px;
+  }
+
+  .notes-box {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 4px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  /* Persistent Fixed Screen Footer */
+  .screen-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: #0f3d2e;
+    color: #ffffff;
+    text-align: center;
+    padding: 6px 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    border-top: 2px solid #f59e0b;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .screen-footer .footer-line-1 {
+    font-weight: 700;
+    color: #fef3c7;
+  }
+
+  .screen-footer .footer-line-2 {
+    font-weight: 500;
+    color: #e5e7eb;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 0.8cm 1cm 1.1cm 1cm;
+    }
+    body {
+      background: #ffffff;
+      font-size: 12.5px;
+      line-height: 1.38;
+      padding-bottom: 0;
+    }
+    #authOverlay,
+    .toolbar,
+    .portal-container,
+    .status-banner,
+    .screen-footer {
+      display: none !important;
+    }
+    #appShell {
+      display: block !important;
+    }
+    #viewForm {
+      display: block !important;
+    }
+    .sheet {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+    }
+    #page1, #page2 {
+      height: 276mm;
+      min-height: 276mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page-break-2 {
+      page-break-before: always;
+      break-before: page;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .photo-box {
+      cursor: default;
+    }
+    .sheet input[type="text"],
+    .sheet input[type="number"],
+    .sheet input[placeholder="DD/MM/YYYY"],
+    .sheet input[type="tel"],
+    .sheet select {
+      background: transparent !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- STEP 1: Dedicated Login Page with Requested Menus -->
+  <div id="authOverlay">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img id="authLogoImage" src="data:image/png;base64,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" alt="প্রাথমিক শিক্ষা অধিদপ্তর লোগো">
+        <h1>সাটিরপাড়া সরকারি প্রাথমিক বিদ্যালয়</h1>
+        <p>ভর্তি ও শিক্ষার্থী ব্যবস্থাপনা পোর্টাল — ২০২৭</p>
+      </div>
+
+      <!-- 3 Requested Login Page Menus -->
+      <div class="login-menu-grid" role="tablist" aria-label="লগইন ও ব্যবস্থাপনা মেনু">
+        <button type="button" class="login-menu-btn active" id="menuUserLogin" onclick="selectLoginMenu('user')">
+          <span class="login-menu-title">ইউজার লগইন</span>
+          <span class="login-menu-sub">নিজ এন্ট্রিকৃত তথ্য দেখুন ও পরিচালনা করুন</span>
+        </button>
+
+        <button type="button" class="login-menu-btn" id="menuAdminLogin" onclick="selectLoginMenu('admin')">
+          <span class="login-menu-title">এডমিন লগইন</span>
+          <span class="login-menu-sub">সকল ইউজারের তথ্য ও ব্যবস্থাপনা</span>
+        </button>
+
+        <button type="button" class="login-menu-btn" id="menuUserMgmt" onclick="selectLoginMenu('user_mgmt')">
+          <span class="login-menu-title">ইজার ব্যবস্থাপনা</span>
+          <span class="login-menu-sub">নতুন ইউজার যুক্ত ও পাসওয়ার্ড ব্যবস্থাপনা</span>
+        </button>
+      </div>
+
+      <div class="auth-sub-tabs" id="userAuthSubTabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">লগইন করুন</button>
+        <button type="button" class="auth-tab" id="tabRegister" style="display:none;" onclick="switchAuthTab('register')">নতুন ইউজার অ্যাকাউন্ট তৈরি</button>
+      </div>
+
+      <div id="roleContextBanner" class="role-info-box">
+        <strong>ইউজার লগইন:</strong> আপনি শুধুমাত্র আপনার নিজের ইউজার আইডি দিয়ে এন্ট্রিকৃত শিক্ষার্থীর তথ্য দেখতে, এডিট, এক্সপোর্ট, ডিলিট ও প্রিন্ট করতে পারবেন।
+      </div>
+
+      <!-- Login Form (User & Admin) -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="auth-form-group">
+          <label for="loginUserId" id="loginIdLabel">ইউজার আইডি (User ID)</label>
+          <input type="text" id="loginUserId" required placeholder="আপনার ইউজার আইডি লিখুন">
+        </div>
+        <div class="auth-form-group">
+          <label for="loginPassword">পাসওয়ার্ড (Password)</label>
+          <input type="password" id="loginPassword" required placeholder="আপনার পাসওয়ার্ড লিখুন">
+        </div>
+        <button type="submit" class="auth-submit" id="loginSubmitBtn">লগইন করে প্রবেশ করুন</button>
+      </form>
+
+      <!-- Create User ID & Password Form (Public/User Registration) -->
+      <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="auth-form-group">
+          <label for="regUserId">নতুন ইউজার আইডি তৈরি করুন</label>
+          <input type="text" id="regUserId" required placeholder="যেমন: teacher01 বা satirpara2027">
+        </div>
+        <div class="auth-form-group">
+          <label for="regPassword">নতুন পাসওয়ার্ড তৈরি করুন</label>
+          <input type="password" id="regPassword" required minlength="4" placeholder="কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড">
+        </div>
+        <div class="auth-form-group">
+          <label for="regConfirmPassword">পাসওয়ার্ড পুনরায় লিখুন</label>
+          <input type="password" id="regConfirmPassword" required minlength="4" placeholder="একই পাসওয়ার্ড আবার লিখুন">
+        </div>
+        <button type="submit" class="auth-submit">নতুন ইউজার সংরক্ষণ করুন</button>
+      </form>
+
+      <div id="authMessage" class="auth-msg"></div>
+    </div>
+  </div>
+
+  <!-- STEP 2: Authenticated Application Shell -->
+  <div id="appShell">
+    <!-- Top Interactive Toolbar (Hidden on Print) -->
+    <div class="toolbar">
+      <div>
+        <span class="toolbar-title">সাটিরপাড়া সরকারি প্রাথমিক বিদ্যালয় — ভর্তি ও ব্যবস্থাপনা সিস্টেম (২০২৭)</span>
+        <span class="toolbar-user" id="activeUserBadge">ইউজার: —</span>
+        <span class="toolbar-user" id="activeRoleBadge">ভূমিকা: —</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-home" onclick="showHomePage()">হোম পেইজ</button>
+        <button type="button" class="btn btn-save" id="btnSaveForm" onclick="saveAdmissionForm()">Save</button>
+        <button type="button" class="btn btn-edit-page" id="btnEditPage" style="display:none;" onclick="promptEditPagePassword()">Edit (পেইজ — 20261315)</button>
+        <button type="button" class="btn btn-edit-student" id="btnEditStudent" onclick="enableStudentEditMode()">Edit (শিক্ষার্থী)</button>
+        <button type="button" class="btn btn-print" onclick="printCurrentView()">প্রিন্ট (Print)</button>
+        <button type="button" class="btn btn-pdf" onclick="exportToPDF()">Export to pdf</button>
+        <button type="button" class="btn btn-users" id="btnToolbarUserMgmt" style="display:none;" onclick="openUserManagementView()">ইজার ব্যবস্থাপনা</button>
+        <button type="button" class="btn btn-reset" onclick="resetFormData()">রিসেট</button>
+        <button type="button" class="btn btn-logout" onclick="logoutUser()">লগআউট</button>
+      </div>
+    </div>
+
+    <!-- HOME PAGE VIEW -->
+    <div id="homePageView" class="portal-container">
+      <div class="portal-banner">
+        <div>
+          <h2>হোম পেইজ — ভর্তি ও শিক্ষার্থী তথ্য ব্যবস্থাপনা (শিক্ষাবর্ষ ২০২৭)</h2>
+          <p id="homeAccessSummary">সাটিরপাড়া সরকারি প্রাথমিক বিদ্যালয়, বিজয়নগর, ব্রাহ্মণবাড়িয়া। নিচের যেকোনো মেনুতে ক্লিক করে কার্যক্রম পরিচালনা করুন।</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-home" onclick="openAdmissionFormNew()">+ নতুন ভর্তি ফরম পূরণ করুন</button>
+          <button type="button" class="btn btn-users" id="btnBannerUserMgmt" style="display:none;" onclick="openUserManagementView()">ইজার ব্যবস্থাপনা</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="homeMenuGrid">
+        <button type="button" class="menu-card" onclick="openAdmissionFormNew()" style="display:none !important;">
+          <span class="menu-card-title">ভর্তি ফরম</span>
+          <span class="menu-card-sub">নতুন শিক্ষার্থীর ভর্তি ফরম পূরণ, সংরক্ষণ ও এডিট</span>
+          <span class="menu-card-badge">ফরম খুলুন</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="openClassList('প্রাক-প্রাথমিক')">
+          <span class="menu-card-title">প্রাক-প্রাথমিক শ্রেণির তালিকা</span>
+          <span class="menu-card-sub">প্রাক-প্রাথমিক শ্রেণিতে ভর্তিকৃত শিক্ষার্থীর তালিকা</span>
+          <span class="menu-card-badge" id="badge_প্রাক-প্রাথমিক">০ জন</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="openClassList('১ম শ্রেণি')">
+          <span class="menu-card-title">প্রথম শ্রেণির তালিকা</span>
+          <span class="menu-card-sub">১ম শ্রেণিতে ভর্তিকৃত শিক্ষার্থীর তালিকা</span>
+          <span class="menu-card-badge" id="badge_১ম শ্রেণি">০ জন</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="openClassList('২য় শ্রেণি')">
+          <span class="menu-card-title">দ্বিতীয় শ্রেণির তালিকা</span>
+          <span class="menu-card-sub">২য় শ্রেণিতে ভর্তিকৃত শিক্ষার্থীর তালিকা</span>
+          <span class="menu-card-badge" id="badge_২য় শ্রেণি">০ জন</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="openClassList('৩য় শ্রেণি')">
+          <span class="menu-card-title">তৃতীয় শ্রেণির তালিকা</span>
+          <span class="menu-card-sub">৩য় শ্রেণিতে ভর্তিকৃত শিক্ষার্থীর তালিকা</span>
+          <span class="menu-card-badge" id="badge_৩য় শ্রেণি">০ জন</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="openClassList('৪র্থ শ্রেণি')">
+          <span class="menu-card-title">চতুর্থ শ্রেণির তালিকা</span>
+          <span class="menu-card-sub">৪র্থ শ্রেণিতে ভর্তিকৃত শিক্ষার্থীর তালিকা</span>
+          <span class="menu-card-badge" id="badge_৪র্থ শ্রেণি">০ জন</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="openClassList('৫ম শ্রেণি')">
+          <span class="menu-card-title">পঞ্চম শ্রেণির তালিকা</span>
+          <span class="menu-card-sub">৫ম শ্রেণিতে ভর্তিকৃত শিক্ষার্থীর তালিকা</span>
+          <span class="menu-card-badge" id="badge_৫ম শ্রেণি">০ জন</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="openSummaryView()">
+          <span class="menu-card-title">ভতিৃকৃত শিক্ষার্থীর সংক্ষিপ্তি বিবরন (শ্রেণি ভিত্তিক)</span>
+          <span class="menu-card-sub">শ্রেণি অনুযায়ী ছেলে, মেয়ে ও মোট শিক্ষার্থীর সারসংক্ষেপ</span>
+          <span class="menu-card-badge" id="badge_summary">মোট: ০ জন</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="openSurveyView()">
+          <span class="menu-card-title">শিক্ষার্থীর জরিপ তথ্য</span>
+          <span class="menu-card-sub">স্বাস্থ্য, টিকা, প্রতিবন্ধকতা, ভাইবোন ও ঠিকানা জরিপ</span>
+          <span class="menu-card-badge" id="badge_survey">জরিপ দেখুন</span>
+        </button>
+
+        <button type="button" class="menu-card admin-card" id="cardUserMgmt" style="display:none;" onclick="openUserManagementView()">
+          <span class="menu-card-title">ইজার ব্যবস্থাপনা (ইউজার ব্যবস্থাপনা)</span>
+          <span class="menu-card-sub">নতুন ইউজার যুক্ত করুন এবং ইউজারদের পাসওয়ার্ড পরিচালনা করুন</span>
+          <span class="menu-card-badge" id="badge_users">এডমিন মেনু</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CLASS LIST VIEW -->
+    <div id="classListView" class="portal-container" style="display:none;">
+      <div class="view-header">
+        <h3 id="classListTitle">শ্রেণির তালিকা</h3>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-home btn-sm" onclick="openAdmissionFormNew(currentClassFilter)">+ এই শ্রেণিতে নতুন ভর্তি</button>
+          <button type="button" class="btn btn-print btn-sm" onclick="exportClassToPDF()">প্রিন্ট / PDF</button>
+          <div class="three-dot-wrap" id="classThreeDotWrap">
+            <button type="button" class="btn-three-dot" id="btnThreeDot" onclick="toggleThreeDotMenu(event)" title="আরও অপশন (Excel / PDF)">&#8942;</button>
+            <div class="three-dot-menu" id="threeDotMenu" role="menu">
+              <button type="button" class="three-dot-item" role="menuitem" onclick="exportClassToExcel()">Export to Excel</button>
+              <button type="button" class="three-dot-item" role="menuitem" onclick="exportClassToPDF()">Export to pdf</button>
+              <button type="button" class="three-dot-item" role="menuitem" onclick="triggerImportFromExcel()">Imprort from Excel</button>
+              <button type="button" class="three-dot-item" role="menuitem" onclick="downloadSampleExcelFile()">Sampl Excel File</button>
+            </div>
+          </div>
+          <input type="file" id="excelImportInput" accept=".xlsx,.xls,.csv" onchange="handleExcelImportFile(event)">
+          <button type="button" class="btn btn-logout btn-sm" onclick="showHomePage()">হোম পেইজে ফিরুন</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table" id="classStudentsTable">
+          <thead>
+            <tr>
+              <th>ক্রমিক</th>
+              <th>ছবি</th>
+              <th>ভর্তি নং</th>
+              <th>শিক্ষার্থীর নাম (বাংলা)</th>
+              <th>শিক্ষার্থীর নাম (ইংরেজি)</th>
+              <th>শ্রেণি</th>
+              <th>জন্ম তারিখ</th>
+              <th>লিঙ্গ</th>
+              <th>জন্ম নিবন্ধন নং</th>
+              <th>পিতার নাম</th>
+              <th>পিতার মোবাইল</th>
+              <th>মাতার নাম</th>
+              <th>মাতার মোবাইল</th>
+              <th>ঠিকানা</th>
+              <th>এন্ট্রিকৃত ইউজার</th>
+              <th>অ্যাকশন (Edit / Delete)</th>
+            </tr>
+          </thead>
+          <tbody id="classStudentsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CLASS-WISE SUMMARY VIEW -->
+    <div id="summaryView" class="portal-container" style="display:none;">
+      <div class="view-header">
+        <h3>ভতিৃকৃত শিক্ষার্থীর সংক্ষিপ্তি বিবরন (শ্রেণি ভিত্তিক)</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-print btn-sm" onclick="window.print()">প্রিন্ট করুন</button>
+          <button type="button" class="btn btn-logout btn-sm" onclick="showHomePage()">হোম পেইজে ফিরুন</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ক্রমিক</th>
+              <th>শ্রেণি</th>
+              <th>ছেলে</th>
+              <th>মেয়ে</th>
+              <th>অন্যান্য</th>
+              <th>মোট শিক্ষার্থী</th>
+              <th>তালিকা দেখুন</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STUDENT SURVEY VIEW -->
+    <div id="surveyView" class="portal-container" style="display:none;">
+      <div class="view-header">
+        <h3>শিক্ষার্থীর জরিপ তথ্য (স্বাস্থ্য, টিকা, প্রতিবন্ধকতা ও পারিবারিক জরিপ)</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-print btn-sm" onclick="window.print()">প্রিন্ট করুন</button>
+          <button type="button" class="btn btn-logout btn-sm" onclick="showHomePage()">হোম পেইজে ফিরুন</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ক্রমিক</th>
+              <th>শিক্ষার্থীর নাম</th>
+              <th>শ্রেণি</th>
+              <th>রক্তের গ্রুপ</th>
+              <th>দৃষ্টি/শ্রবণ</th>
+              <th>প্রতিবন্ধকতা</th>
+              <th>টিকা গ্রহণ (BCG/MR/Penta/PCV/Polio/TT)</th>
+              <th>থ্যালাসেমিয়া/দীর্ঘস্থায়ী রোগ/অ্যালার্জি</th>
+              <th>ভাই-বোনের সংখ্যা</th>
+              <th>এন্ট্রিকৃত ইউজার</th>
+              <th>অ্যাকশন (Edit / Delete)</th>
+            </tr>
+          </thead>
+          <tbody id="surveyTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USER MANAGEMENT VIEW (ইজার ব্যবস্থাপনা — Admin Only) -->
+    <div id="userManagementView" class="portal-container" style="display:none;">
+      <div class="view-header">
+        <h3>ইজার ব্যবস্থাপনা (নতুন ইউজার যুক্ত করন ও পাসওয়ার্ড ব্যবস্থাপনা)</h3>
+        <button type="button" class="btn btn-logout btn-sm" onclick="showHomePage()">হোম পেইজে ফিরুন</button>
+      </div>
+
+      <div class="user-mgmt-grid">
+        <div class="user-form-box">
+          <h4>নতুন ইউজার যুক্ত করুন</h4>
+          <form id="adminAddUserForm" onsubmit="handleAdminAddUser(event)">
+            <div class="auth-form-group">
+              <label for="newManagedUserId">নতুন ইউজার আইডি (User ID)</label>
+              <input type="text" id="newManagedUserId" required placeholder="যেমন: 01711000099 বা user_1">
+            </div>
+            <div class="auth-form-group">
+              <label for="newManagedUserName">ব্যবহারকারীর নাম / পদবি (ঐচ্ছিক)</label>
+              <input type="text" id="newManagedUserName" placeholder="যেমন: সহকারী শিক্ষক">
+            </div>
+            <div class="auth-form-group">
+              <label for="newManagedUserRole">ভূমিকা (Role)</label>
+              <select id="newManagedUserRole">
+                <option value="user">ইউজার (শুধুমাত্র নিজ এন্ট্রি দেখবে/সম্পাদনা করবে)</option>
+                <option value="admin">এডমিন (সকল ইউজারের তথ্য ও ব্যবস্থাপনা)</option>
+              </select>
+            </div>
+            <div class="auth-form-group">
+              <label for="newManagedUserPass">পাসওয়ার্ড (Password)</label>
+              <input type="text" id="newManagedUserPass" required minlength="4" placeholder="কমপক্ষে ৪ অক্ষর">
+            </div>
+            <button type="submit" class="btn btn-save" style="width:100%; justify-content:center; padding:8px;">+ নতুন ইউজার যুক্ত করুন</button>
+          </form>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ক্রমিক</th>
+                <th>ইউজার আইডি</th>
+                <th>নাম / পদবি</th>
+                <th>ভূমিকা</th>
+                <th>বর্তমান পাসওয়ার্ড</th>
+                <th>এন্ট্রিকৃত শিক্ষার্থী</th>
+                <th>পাসওয়ার্ড পরিবর্তন ও অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="userMgmtTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMISSION FORM VIEW -->
+    <div id="viewForm" style="display:none;">
+      <div id="formStatusBanner" class="status-banner info">
+        <span id="formStatusText">নতুন ভর্তি ফরম মোড</span>
+        <span id="editingRecordIndicator"></span>
+      </div>
+
+      <form id="admissionForm" class="sheet" onsubmit="event.preventDefault(); exportToPDF();">
+        <!-- PAGE 1 -->
+        <div id="page1">
+          <!-- Header -->
+          <header class="form-header">
+            <div class="logo-box" title="প্রাথমিক শিক্ষা অধিদপ্তর">
+              <img id="headerLogoImage" src="data:image/png;base64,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" alt="প্রাথমিক শিক্ষা অধিদপ্তর লোগো">
+            </div>
+
+            <div class="school-info" id="schoolInfoBlock">
+              <div class="form-badge" id="editableFormBadge">সরকারি প্রাথমিক বিদ্যালয়ের ভর্তি ফর্ম (অভিন্ন ফর্ম)</div>
+              <div class="school-name" id="editableSchoolName">সাটিরপাড়া সরকারি প্রাথমিক বিদ্যালয়</div>
+              <div class="school-address" id="editableSchoolAddress">গ্রাম: সাটিরপাড়া, ডাকঘর: দাউদপুর, উপজেলা: বিজয়নগর, জেলা: ব্রাহ্মণবাড়িয়া।</div>
+              <div class="school-meta" id="editableSchoolMeta">স্থাপিত: ১৯৭০ খ্রি.; বিদ্যালয় কোড: ১৩৪৩৯৪</div>
+            </div>
+
+            <label class="photo-box" for="photoInput" title="শিক্ষার্থীর ছবি যুক্ত করতে ক্লিক করুন">
+              <img id="photoPreview" alt="শিক্ষার্থীর ছবি">
+              <div id="photoPlaceholder" class="photo-placeholder">
+                <strong>শিক্ষার্থীর ছবি</strong>
+                পাসপোর্ট সাইজ<br>(ক্লিক করে যুক্ত করুন)
+              </div>
+              <input type="file" id="photoInput" accept="image/*" onchange="previewStudentPhoto(event)">
+            </label>
+          </header>
+
+          <!-- Target Class & Session -->
+          <div class="admission-strip">
+            <div class="inline-group">
+              <span>ভর্তিচ্ছু শ্রেণি:</span>
+              <select id="targetClass" name="targetClass">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="প্রাক-প্রাথমিক">প্রাক-প্রাথমিক</option>
+                <option value="১ম শ্রেণি">১ম শ্রেণি</option>
+                <option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+              </select>
+            </div>
+            <div class="inline-group">
+              <span>শিক্ষাবর্ষ:</span>
+              <input type="text" id="academicYear" name="academicYear" value="২০২৭" class="w-sm" style="text-align:center; font-weight:700;">
+            </div>
+          </div>
+
+          <!-- 1. General Information -->
+          <section class="section" id="secGeneral">
+            <div class="section-title">১. সাধারণ তথ্য (General Information)</div>
+            <div class="section-body">
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">শিক্ষার্থীর নাম (বাংলা):</span>
+                  <input type="text" id="studentNameBn" name="studentNameBn" class="single-line-input" placeholder="শিক্ষার্থীর পূর্ণ নাম বাংলায় লিখুন">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">শিক্ষার্থীর নাম (ইংরেজি):</span>
+                  <input type="text" id="studentNameEn" name="studentNameEn" class="single-line-input" placeholder="STUDENT FULL NAME IN ENGLISH" oninput="this.value = this.value.toUpperCase()">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-item" style="flex: 0 0 auto;">
+                  <span class="field-label">জন্ম তারিখ:</span>
+                  <input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" id="dob" name="dob" class="dob-field" onchange="calculateAge()">
+                </div>
+                <div class="field-item">
+                  <span class="field-label">বয়স:</span>
+                  <input type="text" id="ageYear" name="ageYear" class="w-xs" style="text-align:center;" placeholder="০"> <span class="field-label">বছর</span>
+                  <input type="text" id="ageMonth" name="ageMonth" class="w-xs" style="text-align:center;" placeholder="০"> <span class="field-label">মাস</span>
+                  <input type="text" id="ageDay" name="ageDay" class="w-xs" style="text-align:center;" placeholder="০"> <span class="field-label">দিন</span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">জন্ম নিবন্ধন নম্বর:</span>
+                  <input type="text" id="birthRegNo" name="birthRegNo" class="single-line-input" placeholder="১৭ ডিজিটের জন্ম নিবন্ধন নম্বর একলাইনে লিখুন">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-item">
+                  <span class="field-label">লিঙ্গ:</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="gender" value="ছেলে"> ছেলে</label>
+                    <label class="check-label"><input type="radio" name="gender" value="মেয়ে"> মেয়ে</label>
+                    <label class="check-label"><input type="radio" name="gender" value="অন্যান্য"> অন্যান্য</label>
+                  </div>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">ধর্ম:</span>
+                  <input type="text" id="religion" name="religion" class="w-md" placeholder="ইসলাম / হিন্দু / অন্যান্য">
+                </div>
+                <div class="field-item">
+                  <span class="field-label">জাতীয়তা:</span>
+                  <input type="text" id="nationality" name="nationality" value="বাংলাদেশী" class="w-md">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Family Information -->
+          <section class="section" id="secFamily">
+            <div class="section-title">পারিবারিক তথ্য (Family Information)</div>
+            <div class="section-body">
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">পিতার নাম (বাংলা):</span>
+                  <input type="text" id="fatherNameBn" name="fatherNameBn" class="single-line-input" placeholder="পিতার পূর্ণ নাম বাংলায়">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">পিতার নাম (ইংরেজি):</span>
+                  <input type="text" id="fatherNameEn" name="fatherNameEn" class="single-line-input" placeholder="FATHER FULL NAME IN ENGLISH" oninput="this.value = this.value.toUpperCase()">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">পিতার এনআইডি নম্বর:</span>
+                  <input type="text" id="fatherNid" name="fatherNid" class="single-line-input" placeholder="পিতার জাতীয় পরিচয়পত্র (NID) নম্বর">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item" style="flex: 0 0 auto;">
+                  <span class="field-label">পিতার জন্ম তারিখ:</span>
+                  <input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" id="fatherDob" name="fatherDob" class="dob-field">
+                </div>
+                <div class="field-item w-full">
+                  <span class="field-label">পিতার পেশা:</span>
+                  <input type="text" id="fatherOccupation" name="fatherOccupation" class="single-line-input" placeholder="পিতার পেশা">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item">
+                  <span class="field-label">পিতার মোবাইল নম্বর:</span>
+                  <input type="tel" id="fatherMobile" name="fatherMobile" class="w-lg" placeholder="01XXXXXXXXX">
+                </div>
+                <div class="field-item">
+                  <span class="field-label">এমএফএস:</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="checkbox" name="fatherMfs" value="নগদ"> নগদ</label>
+                    <label class="check-label"><input type="checkbox" name="fatherMfs" value="বিকাশ"> বিকাশ</label>
+                    <label class="check-label"><input type="checkbox" name="fatherMfs" value="রকেট"> রকেট</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="address-block">
+                <div class="field-row">
+                  <div class="field-item w-full">
+                    <span class="field-label">মাতার নাম (বাংলা):</span>
+                    <input type="text" id="motherNameBn" name="motherNameBn" class="single-line-input" placeholder="মাতার পূর্ণ নাম বাংলায়">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-item w-full">
+                    <span class="field-label">মাতার নাম (ইংরেজি):</span>
+                    <input type="text" id="motherNameEn" name="motherNameEn" class="single-line-input" placeholder="MOTHER FULL NAME IN ENGLISH" oninput="this.value = this.value.toUpperCase()">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-item w-full">
+                    <span class="field-label">মাতার এনআইডি নম্বর:</span>
+                    <input type="text" id="motherNid" name="motherNid" class="single-line-input" placeholder="মাতার জাতীয় পরিচয়পত্র (NID) নম্বর">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-item" style="flex: 0 0 auto;">
+                    <span class="field-label">মাতার জন্ম তারিখ:</span>
+                    <input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" id="motherDob" name="motherDob" class="dob-field">
+                  </div>
+                  <div class="field-item w-full">
+                    <span class="field-label">মাতার পেশা:</span>
+                    <input type="text" id="motherOccupation" name="motherOccupation" class="single-line-input" placeholder="মাতার পেশা">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-item">
+                    <span class="field-label">মাতার মোবাইল নম্বর:</span>
+                    <input type="tel" id="motherMobile" name="motherMobile" class="w-lg" placeholder="01XXXXXXXXX">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">এমএফএস:</span>
+                    <div class="check-group">
+                      <label class="check-label"><input type="checkbox" name="motherMfs" value="নগদ"> নগদ</label>
+                      <label class="check-label"><input type="checkbox" name="motherMfs" value="বিকাশ"> বিকাশ</label>
+                      <label class="check-label"><input type="checkbox" name="motherMfs" value="রকেট"> রকেট</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="address-block">
+                <div class="field-row">
+                  <div class="field-item w-full">
+                    <span class="field-label">অভিভাবকের নাম (পিতা-মাতার অবর্তমানে):</span>
+                    <input type="text" id="guardianName" name="guardianName" class="single-line-input" placeholder="অভিভাবকের পূর্ণ নাম">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-item">
+                    <span class="field-label">শিক্ষার্থীর সাথে সম্পর্ক:</span>
+                    <input type="text" id="guardianRelation" name="guardianRelation" class="w-md" placeholder="সম্পর্ক">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">মোবাইল নম্বর:</span>
+                    <input type="tel" id="guardianMobile" name="guardianMobile" class="w-lg" placeholder="01XXXXXXXXX">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">ভাই-বোনের সংখ্যা:</span>
+                    <input type="number" id="totalSiblings" name="totalSiblings" min="0" class="w-xs" style="text-align:center;" placeholder="০">
+                    <span class="field-label">জন</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="address-block">
+                <div class="address-title">শিক্ষার্থীর স্থায়ী ঠিকানা:</div>
+                <div class="field-row">
+                  <div class="field-item">
+                    <span class="field-label">বাড়ি:</span>
+                    <input type="text" name="permHouse" class="w-md" placeholder="বাড়ি">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">গ্রাম:</span>
+                    <input type="text" name="permVillage" class="w-md" placeholder="গ্রাম">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">ডাকঘর:</span>
+                    <input type="text" name="permPost" class="w-md" placeholder="ডাকঘর">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-item">
+                    <span class="field-label">ইউনিয়ন:</span>
+                    <input type="text" name="permUnion" class="w-md" placeholder="ইউনিয়ন">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">ওয়ার্ড:</span>
+                    <input type="text" name="permWard" class="w-xs" placeholder="ওয়ার্ড">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">উপজেলা:</span>
+                    <input type="text" name="permUpazila" class="w-md" placeholder="উপজেলা">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">জেলা:</span>
+                    <input type="text" name="permDistrict" class="w-md" placeholder="জেলা">
+                  </div>
+                </div>
+              </div>
+
+              <div class="address-block">
+                <div class="address-title" style="display:flex; justify-content:space-between; align-items:center;">
+                  <span>বর্তমান ঠিকানা:</span>
+                  <label class="check-label" style="font-weight:500;">
+                    <input type="checkbox" id="sameAsPerm" onchange="copyPermanentToPresent()"> স্থায়ী ঠিকানার অনুরূপ
+                  </label>
+                </div>
+                <div class="field-row">
+                  <div class="field-item">
+                    <span class="field-label">বাড়ি:</span>
+                    <input type="text" name="presHouse" class="w-md" placeholder="বাড়ি">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">গ্রাম:</span>
+                    <input type="text" name="presVillage" class="w-md" placeholder="গ্রাম">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">ডাকঘর:</span>
+                    <input type="text" name="presPost" class="w-md" placeholder="ডাকঘর">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-item">
+                    <span class="field-label">ইউনিয়ন:</span>
+                    <input type="text" name="presUnion" class="w-md" placeholder="ইউনিয়ন">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">ওয়ার্ড:</span>
+                    <input type="text" name="presWard" class="w-xs" placeholder="ওয়ার্ড">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">উপজেলা:</span>
+                    <input type="text" name="presUpazila" class="w-md" placeholder="উপজেলা">
+                  </div>
+                  <div class="field-item">
+                    <span class="field-label">জেলা:</span>
+                    <input type="text" name="presDistrict" class="w-md" placeholder="জেলা">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div id="page2" class="page-break-2">
+          <section class="section" id="secEducation">
+            <div class="section-title">শিক্ষাগত তথ্য (Educational Background)</div>
+            <div class="section-body">
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">পূর্ববর্তী বিদ্যালয়ের নাম (যদি থাকে):</span>
+                  <input type="text" name="prevSchool" class="single-line-input" placeholder="পূর্ববর্তী বিদ্যালয়ের নাম">
+                </div>
+                <div class="field-item">
+                  <span class="field-label">শ্রেণি:</span>
+                  <input type="text" name="prevClass" class="w-md" placeholder="শ্রেণি">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">পূর্ববর্তী শ্রেণির ফলাফল:</span>
+                  <input type="text" name="prevResult" class="single-line-input" placeholder="ফলাফল / জিপিএ / নম্বর">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="secSiblings">
+            <div class="section-title">অন্যান্য সন্তান সংক্রান্ত তথ্য (Siblings Information)</div>
+            <div class="section-body">
+              <div class="address-title" style="margin-bottom:4px;">উক্ত পরিবারের অন্যান্য সন্তান অত্র বিদ্যালয়ে অধ্যয়নরত থাকলে তাদের তথ্য নিম্নোক্ত ছকে লিখুন।</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:8%;">ক্রমিক</th>
+                    <th style="width:48%;">ভাই/বোনের নাম</th>
+                    <th style="width:24%;">শ্রেণি</th>
+                    <th style="width:20%;">রোল নং</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>১.</td>
+                    <td><input type="text" name="sibling1Name" class="single-line-input" placeholder="নাম"></td>
+                    <td><input type="text" name="sibling1Class" class="single-line-input" placeholder="শ্রেণি"></td>
+                    <td><input type="text" name="sibling1Roll" class="single-line-input" placeholder="রোল"></td>
+                  </tr>
+                  <tr>
+                    <td>২.</td>
+                    <td><input type="text" name="sibling2Name" class="single-line-input" placeholder="নাম"></td>
+                    <td><input type="text" name="sibling2Class" class="single-line-input" placeholder="শ্রেণি"></td>
+                    <td><input type="text" name="sibling2Roll" class="single-line-input" placeholder="রোল"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section" id="secHealth">
+            <div class="section-title">স্বাস্থ্য সংক্রান্ত তথ্য (Health Information)</div>
+            <div class="section-body">
+              <div class="address-title">ক) মৌলিক স্বাস্থ্য তথ্য (Basic Health Information):</div>
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">রক্তের গ্রুপ:</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="bloodGroup" value="A+"> A+</label>
+                    <label class="check-label"><input type="radio" name="bloodGroup" value="A-"> A-</label>
+                    <label class="check-label"><input type="radio" name="bloodGroup" value="B+"> B+</label>
+                    <label class="check-label"><input type="radio" name="bloodGroup" value="B-"> B-</label>
+                    <label class="check-label"><input type="radio" name="bloodGroup" value="AB+"> AB+</label>
+                    <label class="check-label"><input type="radio" name="bloodGroup" value="AB-"> AB-</label>
+                    <label class="check-label"><input type="radio" name="bloodGroup" value="O+"> O+</label>
+                    <label class="check-label"><input type="radio" name="bloodGroup" value="O-"> O-</label>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item">
+                  <span class="field-label">উচ্চতা:</span>
+                  <input type="text" name="heightCm" class="w-sm" style="text-align:center;" placeholder="০"> <span class="field-label">সেমি</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">ওজন:</span>
+                  <input type="text" name="weightKg" class="w-sm" style="text-align:center;" placeholder="০"> <span class="field-label">কেজি</span>
+                </div>
+              </div>
+
+              <div class="address-title" style="margin-top:5px;">খ) দৃষ্টিশক্তি ও শারীরিক অবস্থা (Visual and Physical Status):</div>
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">দৃষ্টিশক্তি:</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="vision" value="স্বাভাবিক"> স্বাভাবিক</label>
+                    <label class="check-label"><input type="radio" name="vision" value="দুর্বল"> দুর্বল</label>
+                    <label class="check-label"><input type="radio" name="vision" value="চশমা ব্যবহার করে"> চশমা ব্যবহার করে</label>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item">
+                  <span class="field-label">শ্রবণশক্তি:</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="hearing" value="স্বাভাবিক"> স্বাভাবিক</label>
+                    <label class="check-label"><input type="radio" name="hearing" value="সমস্যা আছে"> সমস্যা আছে</label>
+                  </div>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">শারীরিক প্রতিবন্ধকতা:</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="disability" value="আছে"> আছে</label>
+                    <label class="check-label"><input type="radio" name="disability" value="নেই"> নেই</label>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">থাকলে বিস্তারিত:</span>
+                  <input type="text" name="disabilityDetails" class="single-line-input" placeholder="বিস্তারিত বিবরণ">
+                </div>
+              </div>
+
+              <div class="address-title" style="margin-top:5px;">গ) টিকাদান (Vaccination Record):</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:54%;">টিকার নাম</th>
+                    <th style="width:22%;">গ্রহণ করা হয়েছে</th>
+                    <th style="width:24%;">তারিখ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>BCG / যক্ষা</td>
+                    <td>
+                      <label class="check-label"><input type="radio" name="vacBcg" value="হ্যাঁ"> হ্যাঁ</label>
+                      <label class="check-label"><input type="radio" name="vacBcg" value="না"> না</label>
+                    </td>
+                    <td><input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" name="vacBcgDate"></td>
+                  </tr>
+                  <tr>
+                    <td>Measles / Rubella / হাম ও রুবেলা</td>
+                    <td>
+                      <label class="check-label"><input type="radio" name="vacMr" value="হ্যাঁ"> হ্যাঁ</label>
+                      <label class="check-label"><input type="radio" name="vacMr" value="না"> না</label>
+                    </td>
+                    <td><input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" name="vacMrDate"></td>
+                  </tr>
+                  <tr>
+                    <td>Pentavalent / ডিপথেরিয়া, হুপিংকফ, ধনুষ্টংকার, হেপাটাইটিস বি, হিব</td>
+                    <td>
+                      <label class="check-label"><input type="radio" name="vacPenta" value="হ্যাঁ"> হ্যাঁ</label>
+                      <label class="check-label"><input type="radio" name="vacPenta" value="না"> না</label>
+                    </td>
+                    <td><input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" name="vacPentaDate"></td>
+                  </tr>
+                  <tr>
+                    <td>PCV / নিউমোকক্কাল নিউমোনিয়া</td>
+                    <td>
+                      <label class="check-label"><input type="radio" name="vacPcv" value="হ্যাঁ"> হ্যাঁ</label>
+                      <label class="check-label"><input type="radio" name="vacPcv" value="না"> না</label>
+                    </td>
+                    <td><input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" name="vacPcvDate"></td>
+                  </tr>
+                  <tr>
+                    <td>Polio / পোলিও-মায়ালাইটিস</td>
+                    <td>
+                      <label class="check-label"><input type="radio" name="vacPolio" value="হ্যাঁ"> হ্যাঁ</label>
+                      <label class="check-label"><input type="radio" name="vacPolio" value="না"> না</label>
+                    </td>
+                    <td><input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" name="vacPolioDate"></td>
+                  </tr>
+                  <tr>
+                    <td>TT / ধনুষ্টংকার বা টিটেনাস</td>
+                    <td>
+                      <label class="check-label"><input type="radio" name="vacTt" value="হ্যাঁ"> হ্যাঁ</label>
+                      <label class="check-label"><input type="radio" name="vacTt" value="না"> না</label>
+                    </td>
+                    <td><input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" name="vacTtDate"></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <span>অন্যান্য:</span>
+                        <input type="text" name="vacOtherName" class="single-line-input" placeholder="অন্য টিকার নাম">
+                      </div>
+                    </td>
+                    <td>
+                      <label class="check-label"><input type="radio" name="vacOther" value="হ্যাঁ"> হ্যাঁ</label>
+                      <label class="check-label"><input type="radio" name="vacOther" value="না"> না</label>
+                    </td>
+                    <td><input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" name="vacOtherDate"></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="address-title" style="margin-top:5px;">ঘ) রোগ সংক্রান্ত তথ্য (Medical History):</div>
+              <div class="field-row" style="justify-content: space-between;">
+                <div class="field-item" style="flex: 0 0 auto;">
+                  <span class="field-label">থ্যালাসেমিয়া:</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="thalassemia" value="আক্রান্ত"> আক্রান্ত</label>
+                    <label class="check-label"><input type="radio" name="thalassemia" value="বাহক"> বাহক</label>
+                    <label class="check-label"><input type="radio" name="thalassemia" value="না"> না</label>
+                  </div>
+                </div>
+                <div class="field-item" style="flex: 0 0 auto;">
+                  <span class="field-label">দীর্ঘস্থায়ী রোগ:</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="chronicDisease" value="আছে"> আছে</label>
+                    <label class="check-label"><input type="radio" name="chronicDisease" value="না"> না</label>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">থাকলে উল্লেখ করুন:</span>
+                  <input type="text" name="chronicDetails" class="single-line-input" placeholder="দীর্ঘস্থায়ী রোগের বিবরণ">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item">
+                  <span class="field-label">অ্যালার্জি (যদি থাকে):</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="allergy" value="হ্যাঁ"> হ্যাঁ</label>
+                    <label class="check-label"><input type="radio" name="allergy" value="না"> না</label>
+                  </div>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">মৃগী রোগ (যদি থাকে):</span>
+                  <div class="check-group">
+                    <label class="check-label"><input type="radio" name="epilepsy" value="হ্যাঁ"> হ্যাঁ</label>
+                    <label class="check-label"><input type="radio" name="epilepsy" value="না"> না</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="secEmergency">
+            <div class="section-title">জরুরি যোগাযোগ (Emergency Contact)</div>
+            <div class="section-body">
+              <div class="field-row">
+                <div class="field-item w-full">
+                  <span class="field-label">জরুরি যোগাযোগের নাম:</span>
+                  <input type="text" name="emergencyName" class="single-line-input" placeholder="জরুরি যোগাযোগের ব্যক্তির পূর্ণ নাম">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-item">
+                  <span class="field-label">সম্পর্ক:</span>
+                  <input type="text" name="emergencyRelation" class="w-md" placeholder="সম্পর্ক">
+                </div>
+                <div class="field-item">
+                  <span class="field-label">মোবাইল নম্বর:</span>
+                  <input type="tel" name="emergencyMobile" class="w-lg" placeholder="01XXXXXXXXX">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="secDeclaration">
+            <div class="section-title">ঘোষণা (Declaration)</div>
+            <div class="section-body">
+              <p style="font-size:12px; margin-bottom:14px;">
+                আমি এই মর্মে ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য সঠিক ও সত্য।
+              </p>
+              <div class="field-row" style="justify-content:space-between;">
+                <div class="field-item">
+                  <span class="field-label">পিতা/মাতা/অভিভাবকের স্বাক্ষর:</span>
+                  <input type="text" name="guardianSignature" class="w-lg" placeholder="স্বাক্ষর / নাম">
+                </div>
+                <div class="field-item">
+                  <span class="field-label">তারিখ:</span>
+                  <input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" name="declarationDate" id="declarationDate" class="dob-field" readonly title="স্বয়ংক্রিয় তারিখ">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="secOffice">
+            <div class="section-title">অফিস ব্যবহার (For Office Use Only)</div>
+            <div class="section-body">
+              <div class="field-row">
+                <div class="field-item">
+                  <span class="field-label">ভর্তি নম্বর:</span>
+                  <input type="text" id="admissionNo" name="admissionNo" class="w-md" readonly title="শ্রেণিভিত্তিক স্বয়ংক্রিয়ভাবে তৈরি হয়" style="font-weight:700; color:#064e3b;">
+                </div>
+                <div class="field-item" style="flex: 0 0 auto;">
+                  <span class="field-label">তারিখ:</span>
+                  <input type="text" inputmode="numeric" placeholder="DD/MM/YYYY" id="admissionDate" name="admissionDate" class="dob-field" title="স্বয়ংক্রিয়ভাবে আজকের তারিখ নির্ধারিত">
+                </div>
+                <div class="field-item">
+                  <span class="field-label">শ্রেণি:</span>
+                  <input type="text" id="officeClass" name="officeClass" class="w-md" readonly title="ভর্তিচ্ছু শ্রেণি অনুযায়ী স্বয়ংক্রিয়ভাবে আপডেট হয়" style="font-weight:700; color:#064e3b;">
+                </div>
+              </div>
+
+              <div class="sig-grid">
+                <div class="sig-line">দায়িত্বপ্রাপ্ত শিক্ষকের নাম ও স্বাক্ষর</div>
+                <div class="sig-line">প্রধান শিক্ষকের স্বাক্ষর ও তারিখ</div>
+                <div class="sig-line">যাচাইকারী কর্মকর্তার স্বাক্ষর</div>
+              </div>
+
+              <div class="notes-box">
+                <strong>বিশেষ দ্রষ্টব্য:</strong> শিক্ষার্থীর অনলাইন জন্ম নিবন্ধন সনদ, পিতা-মাতার এনআইডি এবং ২ কপি পাসপোর্ট সাইজের ছবি সংযুক্ত করতে হবে।<br>
+                *১ম থেকে ৫ম শ্রেণিতে ভর্তির ক্ষেত্রে পূর্বের শ্রেণির নম্বরপত্র ও ছাড়পত্র/প্রত্যয়নপত্র সংযুক্ত করতে হবে।
+              </div>
+            </div>
+          </section>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Always Visible Screen Footer -->
+  <footer class="screen-footer">
+    <div class="footer-line-1">প্রস্তুতকারক:- মো: নজরুল ইসলাম, প্রধান শিক্ষক (ভারপ্রাপ্ত), সাটিরপাড়া সপ্রাবি</div>
+    <div class="footer-line-2">বিজয়নগর, ব্রাহ্মণবাড়িয়া। মোবাইল 01732497281</div>
+  </footer>
+
+  <script>
+    // Storage keys for users, session, student records, and editable page text
+    const STORAGE_KEYS = {
+      USERS: 'satirpara_gps_2027_users_v2',
+      SESSION: 'satirpara_gps_2027_session_v2',
+      STUDENTS: 'satirpara_gps_2027_students_v2',
+      PAGE_TEXTS: 'satirpara_gps_2027_page_texts_v1'
+    };
+
+    const CLASSES = [
+      'প্রাক-প্রাথমিক',
+      '১ম শ্রেণি',
+      '২য় শ্রেণি',
+      '৩য় শ্রেণি',
+      '৪র্থ শ্রেণি',
+      '৫ম শ্রেণি'
+    ];
+
+    const ADMIN_CREDENTIALS = {
+      userId: '01732497281',
+      password: '131507',
+      fullName: 'মো: নজরুল ইসলাম (প্রধান শিক্ষক / এডমিন)',
+      role: 'admin'
+    };
+
+    const PAGE_PASSWORD = '20261315';
+
+    let currentSessionUser = null; // { userId, fullName, role }
+    let selectedLoginMenuMode = 'user'; // 'user' | 'admin' | 'user_mgmt'
+    let openUserMgmtAfterAdminLogin = false;
+    let currentEditingId = null;
+    let currentClassFilter = null;
+    let isStudentEditable = true;
+    let isPageEditable = false;
+
+    // --- USER STORAGE & DEFAULT ADMIN SEEDING ---
+    function getUsers() {
+      let users = [];
+      try {
+        users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+      } catch (e) {
+        users = [];
+      }
+      if (!Array.isArray(users)) users = [];
+
+      // Ensure default Admin (01732497281 / 131507) always exists
+      const adminIdx = users.findIndex(u => u.userId === ADMIN_CREDENTIALS.userId);
+      if (adminIdx === -1) {
+        users.unshift({
+          userId: ADMIN_CREDENTIALS.userId,
+          fullName: ADMIN_CREDENTIALS.fullName,
+          role: 'admin',
+          password: ADMIN_CREDENTIALS.password,
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      } else {
+        users[adminIdx].role = 'admin';
+      }
+      return users;
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    }
+
+    function isAdmin() {
+      return currentSessionUser && currentSessionUser.role === 'admin';
+    }
+
+    // --- LOGIN PAGE MENUS (ইউজার লগইন / এডমিন লগইন / ইজার ব্যবস্থাপনা) ---
+    function selectLoginMenu(mode) {
+      selectedLoginMenuMode = mode;
+      openUserMgmtAfterAdminLogin = false;
+
+      const btnUser = document.getElementById('menuUserLogin');
+      const btnAdmin = document.getElementById('menuAdminLogin');
+      const btnMgmt = document.getElementById('menuUserMgmt');
+      const subTabs = document.getElementById('userAuthSubTabs');
+      const banner = document.getElementById('roleContextBanner');
+      const idInput = document.getElementById('loginUserId');
+      const passInput = document.getElementById('loginPassword');
+      const idLabel = document.getElementById('loginIdLabel');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      const msg = document.getElementById('authMessage');
+
+      btnUser.classList.remove('active');
+      btnAdmin.classList.remove('active');
+      btnMgmt.classList.remove('active');
+      msg.textContent = '';
+      msg.className = 'auth-msg';
+
+      // Show login form for authentication
+      switchAuthTab('login');
+
+      if (mode === 'user') {
+        btnUser.classList.add('active');
+        subTabs.style.display = 'flex';
+        idLabel.textContent = 'ইউজার আইডি (User ID)';
+        if (idInput.value === ADMIN_CREDENTIALS.userId) {
+          idInput.value = '';
+          passInput.value = '';
+        }
+        idInput.placeholder = 'আপনার ইউজার আইডি লিখুন';
+        passInput.placeholder = 'আপনার পাসওয়ার্ড লিখুন';
+        submitBtn.textContent = 'ইউজার হিসেবে লগইন করুন';
+        banner.className = 'role-info-box';
+        banner.innerHTML = '<strong>ইউজার লগইন:</strong> ইউজার কর্তৃক শুধু নিজ এন্ট্রিকৃত তথ্যসমূহ দেখা, এডিট, এক্সপোর্ট, ডিলিট ও প্রিন্ট করার সুবিধা।';
+      } else if (mode === 'admin') {
+        btnAdmin.classList.add('active');
+        subTabs.style.display = 'none';
+        idLabel.textContent = 'এডমিন আইডি (Admin ID)';
+        idInput.value = '';
+        passInput.value = '';
+        idInput.placeholder = 'এডমিন আইডি লিখুন';
+        passInput.placeholder = 'এডমিন পাসওয়ার্ড লিখুন';
+        submitBtn.textContent = 'এডমিন হিসেবে লগইন করুন';
+        banner.className = 'role-info-box admin-note';
+        banner.innerHTML = '<strong>এডমিন লগইন:</strong> সকল ইউজারের এন্ট্রিকৃত তথ্য দেখা, এডিট, এক্সপোর্ট, ডিলিট ও প্রিন্ট এবং ইজার ব্যবস্থাপনার জন্য এডমিনের নির্ধারিত পরিচয়পত্র দিয়ে লগইন করুন।';
+      } else if (mode === 'user_mgmt') {
+        btnMgmt.classList.add('active');
+        subTabs.style.display = 'none';
+        openUserMgmtAfterAdminLogin = true;
+        idLabel.textContent = 'এডমিন আইডি (Admin ID)';
+        idInput.value = '';
+        passInput.value = '';
+        idInput.placeholder = 'এডমিন আইডি লিখুন';
+        passInput.placeholder = 'ইজার ব্যবস্থাপনার জন্য এডমিন পাসওয়ার্ড দিন';
+        submitBtn.textContent = 'এডমিন লগইন করে ইজার ব্যবস্থাপনা খুলুন';
+        banner.className = 'role-info-box admin-note';
+        banner.innerHTML = '<strong>ইউজার ব্যবস্থাপনা:</strong> নতুন ইউজার যুক্ত করা ও পাসওয়ার্ড ব্যবস্থাপনার জন্য এডমিন পরিচয়পত্র দিয়ে লগইন করুন।';
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const msg = document.getElementById('authMessage');
+      msg.textContent = '';
+      msg.className = 'auth-msg';
+
+      tabRegister.style.display = 'none';
+      registerForm.style.display = 'none';
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      loginForm.style.display = 'block';
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const userId = document.getElementById('regUserId').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirmPass = document.getElementById('regConfirmPassword').value;
+      const msg = document.getElementById('authMessage');
+
+      if (!userId || !password) {
+        msg.textContent = 'ইউজার আইডি ও পাসওয়ার্ড অবশ্যই লিখতে হবে।';
+        msg.className = 'auth-msg error';
+        return;
+      }
+
+      if (password !== confirmPass) {
+        msg.textContent = 'উভয় পাসওয়ার্ড এক নয়। পুনরায় যাচাই করুন।';
+        msg.className = 'auth-msg error';
+        return;
+      }
+
+      const users = getUsers();
+      const exists = users.some(u => u.userId.toLowerCase() === userId.toLowerCase());
+      if (exists) {
+        msg.textContent = 'এই ইউজার আইডি ইতিমধ্যে বিদ্যমান। অন্য একটি আইডি দিন।';
+        msg.className = 'auth-msg error';
+        return;
+      }
+
+      users.push({
+        userId,
+        fullName: 'সাধারণ ইউজার',
+        role: 'user',
+        password,
+        createdAt: new Date().toISOString()
+      });
+      saveUsers(users);
+
+      document.getElementById('registerForm').reset();
+      selectLoginMenu('user');
+      switchAuthTab('login');
+      document.getElementById('loginUserId').value = userId;
+      msg.textContent = 'নতুন ইউজার অ্যাকাউন্ট তৈরি হয়েছে! এখন আপনার আইডি ও পাসওয়ার্ড দিয়ে লগইন করুন।';
+      msg.className = 'auth-msg success';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const userId = document.getElementById('loginUserId').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const msg = document.getElementById('authMessage');
+
+      const users = getUsers();
+      const matched = users.find(u => u.userId === userId && u.password === password);
+
+      if (!matched) {
+        msg.textContent = 'ভুল ইউজার আইডি বা পাসওয়ার্ড! সঠিক তথ্য দিয়ে আবার চেষ্টা করুন।';
+        msg.className = 'auth-msg error';
+        return;
+      }
+
+      if ((selectedLoginMenuMode === 'admin' || selectedLoginMenuMode === 'user_mgmt') && matched.role !== 'admin') {
+        msg.textContent = 'এই মেনুতে প্রবেশের জন্য এডমিন আইডি ও পাসওয়ার্ড প্রয়োজন।';
+        msg.className = 'auth-msg error';
+        return;
+      }
+
+      const sessionObj = {
+        userId: matched.userId,
+        fullName: matched.fullName || (matched.role === 'admin' ? 'এডমিন' : 'ইউজার'),
+        role: matched.role || 'user',
+        loginAt: Date.now()
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sessionObj));
+      enterAuthenticatedApp(sessionObj, openUserMgmtAfterAdminLogin && sessionObj.role === 'admin');
+    }
+
+    function enterAuthenticatedApp(sessionObj, goToUserMgmt = false) {
+      currentSessionUser = sessionObj;
+      document.getElementById('authOverlay').style.display = 'none';
+      document.getElementById('appShell').style.display = 'block';
+      const declDateEl = document.getElementById('declarationDate');
+      if (declDateEl && !declDateEl.value) declDateEl.value = getTodayISO();
+
+      const userBadge = document.getElementById('activeUserBadge');
+      const roleBadge = document.getElementById('activeRoleBadge');
+      userBadge.textContent = 'ইউজার: ' + sessionObj.userId;
+
+      const editPageBtn = document.getElementById('btnEditPage');
+      if (sessionObj.role === 'admin') {
+        roleBadge.textContent = 'ভূমিকা: এডমিন (Admin)';
+        roleBadge.className = 'toolbar-user role-badge-admin';
+        if (editPageBtn) editPageBtn.style.display = 'inline-flex';
+        document.getElementById('btnToolbarUserMgmt').style.display = 'inline-flex';
+        document.getElementById('btnBannerUserMgmt').style.display = 'inline-flex';
+        document.getElementById('cardUserMgmt').style.display = 'flex';
+        document.getElementById('homeAccessSummary').textContent =
+          'এডমিন মোড: আপনি সকল ইউজারের এন্ট্রিকৃত শিক্ষার্থীর তথ্য দেখতে, এডিট, এক্সপোর্ট, ডিলিট ও প্রিন্ট করতে এবং ইজার ব্যবস্থাপনা করতে পারবেন।';
+      } else {
+        roleBadge.textContent = 'ভূমিকা: ইউজার (User)';
+        roleBadge.className = 'toolbar-user role-badge-user';
+        if (editPageBtn) {
+          editPageBtn.style.display = 'none';
+        }
+        if (isPageEditable) {
+          isPageEditable = false;
+          getEditablePageElements().forEach(el => {
+            el.contentEditable = 'false';
+            el.classList.remove('page-editable-highlight');
+          });
+        }
+        document.getElementById('btnToolbarUserMgmt').style.display = 'none';
+        document.getElementById('btnBannerUserMgmt').style.display = 'none';
+        document.getElementById('cardUserMgmt').style.display = 'none';
+        document.getElementById('homeAccessSummary').textContent =
+          'ইউজার মোড (' + sessionObj.userId + '): আপনি শুধুমাত্র আপনার নিজের এন্ট্রিকৃত শিক্ষার্থীর তথ্য দেখতে, এডিট, এক্সপোর্ট, ডিলিট ও প্রিন্ট করতে পারবেন।';
+      }
+
+      applySavedPageTexts();
+    applySavedHeaderLogo();
+      refreshMenuBadges();
+
+      if (goToUserMgmt && sessionObj.role === 'admin') {
+        openUserManagementView();
+      } else {
+        showHomePage();
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      currentSessionUser = null;
+      currentEditingId = null;
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('authOverlay').style.display = 'flex';
+      document.getElementById('loginForm').reset();
+      document.getElementById('authMessage').textContent = '';
+      selectLoginMenu('user');
+    }
+
+    // --- ROLE-BASED STUDENT RECORD ACCESS ---
+    function getAllStudentsRaw() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENTS) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // Regular users only see/manage records created by them; Admin sees all records
+    function getAccessibleStudents() {
+      const all = getAllStudentsRaw();
+      if (!currentSessionUser) return [];
+      if (isAdmin()) return all;
+      return all.filter(s => s.createdBy === currentSessionUser.userId);
+    }
+
+    function canModifyStudentRecord(record) {
+      if (!currentSessionUser || !record) return false;
+      if (isAdmin()) return true;
+      return record.createdBy === currentSessionUser.userId;
+    }
+
+    function saveStudents(list) {
+      localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(list));
+      refreshMenuBadges();
+    }
+
+    // --- NAVIGATION BETWEEN HOME PAGE, LISTS, USER MGMT & ADMISSION FORM ---
+    function hideAllMainViews() {
+      document.getElementById('homePageView').style.display = 'none';
+      document.getElementById('classListView').style.display = 'none';
+      document.getElementById('summaryView').style.display = 'none';
+      document.getElementById('surveyView').style.display = 'none';
+      document.getElementById('userManagementView').style.display = 'none';
+      document.getElementById('viewForm').style.display = 'none';
+    }
+
+    function showHomePage() {
+      hideAllMainViews();
+      refreshMenuBadges();
+      document.getElementById('homePageView').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // তারিখ প্রদর্শন ও সংরক্ষণের একক ফরম্যাট: DD/MM/YYYY
+    function formatDateDMY(value) {
+      if (value === null || value === undefined) return '';
+      const raw = String(value).trim();
+      if (!raw) return '';
+      let d, m, y;
+      let match = raw.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+      if (match) { y = +match[1]; m = +match[2]; d = +match[3]; }
+      else {
+        match = raw.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+        if (!match) return raw;
+        d = +match[1]; m = +match[2]; y = +match[3];
+      }
+      const test = new Date(y, m - 1, d);
+      if (test.getFullYear() !== y || test.getMonth() !== m - 1 || test.getDate() !== d) return raw;
+      return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`;
+    }
+
+    function parseDateDMY(value) {
+      const formatted = formatDateDMY(value);
+      const match = formatted.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!match) return null;
+      const date = new Date(+match[3], +match[2] - 1, +match[1]);
+      return (date.getFullYear() === +match[3] && date.getMonth() === +match[2] - 1 && date.getDate() === +match[1]) ? date : null;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    }
+
+    function getClassPrefix(className) {
+      const map = {
+        'প্রাক-প্রাথমিক': 'PP',
+        '১ম শ্রেণি': 'C1',
+        '২য় শ্রেণি': 'C2',
+        '৩য় শ্রেণি': 'C3',
+        '৪র্থ শ্রেণি': 'C4',
+        '৫ম শ্রেণি': 'C5'
+      };
+      return map[className] || 'GEN';
+    }
+
+    function generateClassAdmissionNo(className, excludeId = null) {
+      if (!className) return '';
+      const prefix = getClassPrefix(className);
+      const year = (document.getElementById('academicYear')?.value || '২০২৭').trim();
+      const students = getAllStudentsRaw().filter(s => s.targetClass === className && s.id !== excludeId);
+      const nextNum = students.length + 1;
+      const padded = String(nextNum).padStart(3, '0');
+      return `${prefix}-${year}-${padded}`;
+    }
+
+    function syncOfficeAutoFields(forceNewAdmissionNo = false) {
+      const targetClassEl = document.getElementById('targetClass');
+      const officeClassEl = document.getElementById('officeClass');
+      const admissionNoEl = document.getElementById('admissionNo');
+      const admissionDateEl = document.getElementById('admissionDate');
+      if (!targetClassEl || !officeClassEl || !admissionNoEl || !admissionDateEl) return;
+
+      const cls = targetClassEl.value || '';
+      officeClassEl.value = cls;
+
+      if (!admissionDateEl.value) {
+        admissionDateEl.value = getTodayISO();
+      }
+
+      if (!cls) {
+        if (forceNewAdmissionNo || !currentEditingId) {
+          admissionNoEl.value = '';
+        }
+        return;
+      }
+
+      if (forceNewAdmissionNo || !currentEditingId || !admissionNoEl.value.trim()) {
+        admissionNoEl.value = generateClassAdmissionNo(cls, currentEditingId);
+      }
+    }
+
+    function openAdmissionFormNew(preselectedClass = '') {
+      const declarationDate = document.getElementById('declarationDate');
+      if (declarationDate) declarationDate.value = getTodayISO();
+      hideAllMainViews();
+      document.getElementById('viewForm').style.display = 'block';
+      clearFormFieldsOnly();
+      currentEditingId = null;
+      if (preselectedClass && CLASSES.includes(preselectedClass)) {
+        document.getElementById('targetClass').value = preselectedClass;
+      }
+      syncOfficeAutoFields(true);
+      setStudentEditableState(true);
+      updateFormBanner('নতুন ভর্তি ফরম মোড (এন্ট্রিকৃত ইউজার: ' + (currentSessionUser?.userId || '') + ') — তথ্য পূরণ করে Save করুন।', 'info');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openClassList(className) {
+      currentClassFilter = className;
+      hideAllMainViews();
+      document.getElementById('classListView').style.display = 'block';
+      const scopeText = isAdmin() ? 'সকল ইউজারের এন্ট্রি' : ('নিজ এন্ট্রি: ' + currentSessionUser.userId);
+      document.getElementById('classListTitle').textContent = `${className} — ভর্তিকৃত শিক্ষার্থীর তালিকা (${scopeText})`;
+
+      const students = getAccessibleStudents().filter(s => s.targetClass === className);
+      const tbody = document.getElementById('classStudentsTbody');
+      tbody.innerHTML = '';
+
+      if (students.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="16" style="text-align:center; padding:16px; color:#6b7280;">এই শ্রেণিতে আপনার দেখার মতো কোনো শিক্ষার্থীর তথ্য সংরক্ষিত নেই।</td></tr>';
+        return;
+      }
+
+      students.forEach((st, idx) => {
+        const fullAddr = [st.permHouse, st.permVillage, st.permPost, st.permUnion, st.permUpazila, st.permDistrict]
+          .filter(Boolean).join(', ') || '—';
+
+        const photoCellHtml = st.photoDataUrl
+          ? `<img src="${st.photoDataUrl}" alt="শিক্ষার্থীর ছবি" style="width:40px;height:46px;object-fit:cover;border-radius:3px;border:1px solid #9ca3af;display:block;margin:0 auto;">`
+          : `<div style="width:40px;height:46px;border:1px dashed #9ca3af;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:#6b7280;margin:0 auto;text-align:center;line-height:1.1;">ছবি<br>নেই</div>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td style="text-align:center;">${photoCellHtml}</td>
+          <td>${escapeHtml(st.admissionNo || '—')}</td>
+          <td><strong>${escapeHtml(st.studentNameBn || '—')}</strong></td>
+          <td>${escapeHtml(st.studentNameEn || '—')}</td>
+          <td>${escapeHtml(st.targetClass || '—')}</td>
+          <td>${escapeHtml(st.dob || '—')}</td>
+          <td>${escapeHtml(st.gender || '—')}</td>
+          <td>${escapeHtml(st.birthRegNo || '—')}</td>
+          <td>${escapeHtml(st.fatherNameBn || '—')}</td>
+          <td>${escapeHtml(st.fatherMobile || '—')}</td>
+          <td>${escapeHtml(st.motherNameBn || '—')}</td>
+          <td>${escapeHtml(st.motherMobile || '—')}</td>
+          <td>${escapeHtml(fullAddr)}</td>
+          <td>${escapeHtml(st.createdBy || '—')}</td>
+          <td>
+            <div class="action-cell">
+              <button type="button" class="btn btn-row-edit btn-sm" onclick="editStudentRecord('${escapeAttr(st.id)}')">Edit</button>
+              <button type="button" class="btn btn-row-del btn-sm" onclick="deleteStudentRecord('${escapeAttr(st.id)}')">Delete</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSummaryView() {
+      hideAllMainViews();
+      document.getElementById('summaryView').style.display = 'block';
+      const students = getAccessibleStudents();
+      const tbody = document.getElementById('summaryTbody');
+      tbody.innerHTML = '';
+
+      let grandBoys = 0, grandGirls = 0, grandOther = 0, grandTotal = 0;
+
+      CLASSES.forEach((cls, idx) => {
+        const list = students.filter(s => s.targetClass === cls);
+        const boys = list.filter(s => s.gender === 'ছেলে').length;
+        const girls = list.filter(s => s.gender === 'মেয়ে').length;
+        const other = list.filter(s => s.gender && s.gender !== 'ছেলে' && s.gender !== 'মেয়ে').length;
+        const total = list.length;
+
+        grandBoys += boys;
+        grandGirls += girls;
+        grandOther += other;
+        grandTotal += total;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(cls)}</strong></td>
+          <td>${boys}</td>
+          <td>${girls}</td>
+          <td>${other}</td>
+          <td><strong>${total}</strong></td>
+          <td><button type="button" class="btn btn-row-edit btn-sm" onclick="openClassList('${escapeAttr(cls)}')">তালিকা দেখুন</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalRow = document.createElement('tr');
+      totalRow.style.background = '#e5e7eb';
+      totalRow.style.fontWeight = '700';
+      totalRow.innerHTML = `
+        <td colspan="2">সর্বমোট (${isAdmin() ? 'সকল ইউজার' : 'নিজ এন্ট্রি'})</td>
+        <td>${grandBoys}</td>
+        <td>${grandGirls}</td>
+        <td>${grandOther}</td>
+        <td>${grandTotal}</td>
+        <td>—</td>
+      `;
+      tbody.appendChild(totalRow);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSurveyView() {
+      hideAllMainViews();
+      document.getElementById('surveyView').style.display = 'block';
+      const students = getAccessibleStudents();
+      const tbody = document.getElementById('surveyTbody');
+      tbody.innerHTML = '';
+
+      if (students.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:16px; color:#6b7280;">জরিপ প্রদর্শনের জন্য কোনো শিক্ষার্থীর তথ্য সংরক্ষিত নেই।</td></tr>';
+        return;
+      }
+
+      students.forEach((st, idx) => {
+        const vacs = [
+          st.vacBcg === 'হ্যাঁ' ? 'BCG' : '',
+          st.vacMr === 'হ্যাঁ' ? 'MR' : '',
+          st.vacPenta === 'হ্যাঁ' ? 'Penta' : '',
+          st.vacPcv === 'হ্যাঁ' ? 'PCV' : '',
+          st.vacPolio === 'হ্যাঁ' ? 'Polio' : '',
+          st.vacTt === 'হ্যাঁ' ? 'TT' : ''
+        ].filter(Boolean).join(', ') || 'তথ্য নেই';
+
+        const healthMisc = [
+          st.thalassemia ? 'থ্যালাসেমিয়া: ' + st.thalassemia : '',
+          st.chronicDisease ? 'দীর্ঘস্থায়ী রোগ: ' + st.chronicDisease : '',
+          st.allergy ? 'অ্যালার্জি: ' + st.allergy : ''
+        ].filter(Boolean).join(' | ') || '—';
+
+        const visionHearing = [
+          st.vision ? 'দৃষ্টি: ' + st.vision : '',
+          st.hearing ? 'শ্রবণ: ' + st.hearing : ''
+        ].filter(Boolean).join(' / ') || '—';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(st.studentNameBn || '—')}</strong></td>
+          <td>${escapeHtml(st.targetClass || '—')}</td>
+          <td>${escapeHtml(st.bloodGroup || '—')}</td>
+          <td>${escapeHtml(visionHearing)}</td>
+          <td>${escapeHtml(st.disability || '—')}${st.disabilityDetails ? ' (' + escapeHtml(st.disabilityDetails) + ')' : ''}</td>
+          <td>${escapeHtml(vacs)}</td>
+          <td>${escapeHtml(healthMisc)}</td>
+          <td>${escapeHtml(st.totalSiblings || '০')} জন</td>
+          <td>${escapeHtml(st.createdBy || '—')}</td>
+          <td>
+            <div class="action-cell">
+              <button type="button" class="btn btn-row-edit btn-sm" onclick="editStudentRecord('${escapeAttr(st.id)}')">Edit</button>
+              <button type="button" class="btn btn-row-del btn-sm" onclick="deleteStudentRecord('${escapeAttr(st.id)}')">Delete</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function refreshMenuBadges() {
+      const students = getAccessibleStudents();
+      CLASSES.forEach(cls => {
+        const count = students.filter(s => s.targetClass === cls).length;
+        const badge = document.getElementById('badge_' + cls);
+        if (badge) badge.textContent = count + ' জন';
+      });
+      const sumBadge = document.getElementById('badge_summary');
+      if (sumBadge) sumBadge.textContent = 'মোট: ' + students.length + ' জন';
+      const srvBadge = document.getElementById('badge_survey');
+      if (srvBadge) srvBadge.textContent = students.length + 'টি রেকর্ড';
+
+      const usersBadge = document.getElementById('badge_users');
+      if (usersBadge) usersBadge.textContent = getUsers().length + 'টি ইউজার';
+    }
+
+    // --- USER MANAGEMENT (ইজার ব্যবস্থাপনা — Admin Only) ---
+    function openUserManagementView() {
+      if (!isAdmin()) {
+        alert('ইজার ব্যবস্থাপনা শুধুমাত্র এডমিনের জন্য অনুমোদিত।');
+        return;
+      }
+      hideAllMainViews();
+      document.getElementById('userManagementView').style.display = 'block';
+      renderUserManagementTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleAdminAddUser(e) {
+      e.preventDefault();
+      if (!isAdmin()) return;
+
+      const userId = document.getElementById('newManagedUserId').value.trim();
+      const fullName = document.getElementById('newManagedUserName').value.trim() || 'শিক্ষক / ইউজার';
+      const role = document.getElementById('newManagedUserRole').value === 'admin' ? 'admin' : 'user';
+      const password = document.getElementById('newManagedUserPass').value;
+
+      if (!userId || password.length < 4) {
+        alert('সঠিক ইউজার আইডি এবং কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।');
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.userId === userId)) {
+        alert('এই ইউজার আইডি ইতিমধ্যে তালিকায় আছে। অন্য আইডি দিন।');
+        return;
+      }
+
+      users.push({
+        userId,
+        fullName,
+        role,
+        password,
+        createdAt: new Date().toISOString()
+      });
+      saveUsers(users);
+      document.getElementById('adminAddUserForm').reset();
+      refreshMenuBadges();
+      renderUserManagementTable();
+      alert('নতুন ইউজার "' + userId + '" সফলভাবে যুক্ত হয়েছে।');
+    }
+
+    function renderUserManagementTable() {
+      const tbody = document.getElementById('userMgmtTbody');
+      if (!tbody) return;
+      const users = getUsers();
+      const allStudents = getAllStudentsRaw();
+      tbody.innerHTML = '';
+
+      users.forEach((u, idx) => {
+        const entryCount = allStudents.filter(s => s.createdBy === u.userId).length;
+        const isDefaultAdmin = u.userId === ADMIN_CREDENTIALS.userId;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(u.userId)}</strong></td>
+          <td>${escapeHtml(u.fullName || '—')}</td>
+          <td>${u.role === 'admin' ? 'এডমিন' : 'ইউজার'}</td>
+          <td><code>${escapeHtml(u.password)}</code></td>
+          <td>${entryCount} জন</td>
+          <td>
+            <div class="action-cell">
+              <button type="button" class="btn btn-row-edit btn-sm" onclick="changeManagedUserPassword('${escapeAttr(u.userId)}')">পাসওয়ার্ড পরিবর্তন</button>
+              ${isDefaultAdmin ? '' : `<button type="button" class="btn btn-row-del btn-sm" onclick="deleteManagedUser('${escapeAttr(u.userId)}')">মুছুন</button>`}
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function changeManagedUserPassword(targetUserId) {
+      if (!isAdmin()) return;
+      const nextPass = prompt('"' + targetUserId + '"-এর নতুন পাসওয়ার্ড লিখুন (কমপক্ষে ৪ অক্ষর):');
+      if (nextPass === null) return;
+      const trimmed = nextPass.trim();
+      if (trimmed.length < 4) {
+        alert('পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।');
+        return;
+      }
+
+      const users = getUsers();
+      const idx = users.findIndex(u => u.userId === targetUserId);
+      if (idx === -1) return;
+
+      users[idx].password = trimmed;
+      saveUsers(users);
+      renderUserManagementTable();
+      alert('"' + targetUserId + '"-এর পাসওয়ার্ড সফলভাবে হালনাগাদ করা হয়েছে।');
+    }
+
+    function deleteManagedUser(targetUserId) {
+      if (!isAdmin()) return;
+      if (targetUserId === ADMIN_CREDENTIALS.userId) {
+        alert('মূল এডমিন অ্যাকাউন্ট মুছে ফেলা যাবে না।');
+        return;
+      }
+      if (!confirm('আপনি কি "' + targetUserId + '" ইউজার অ্যাকাউন্টটি মুছে ফেলতে চান?')) return;
+
+      const users = getUsers().filter(u => u.userId !== targetUserId);
+      saveUsers(users);
+      refreshMenuBadges();
+      renderUserManagementTable();
+      alert('ইউজার "' + targetUserId + '" মুছে ফেলা হয়েছে।');
+    }
+
+    // --- STUDENT FORM DATA COLLECT, SAVE, EDIT & DELETE ---
+    function collectFormData() {
+      const form = document.getElementById('admissionForm');
+      const data = {};
+
+      form.querySelectorAll('input, select').forEach(el => {
+        if (!el.name || el.type === 'file') return;
+        if (el.type === 'radio') {
+          if (el.checked) data[el.name] = el.value;
+        } else if (el.type === 'checkbox') {
+          if (el.id === 'sameAsPerm') {
+            data[el.name || 'sameAsPerm'] = el.checked;
+          } else {
+            if (!Array.isArray(data[el.name])) data[el.name] = [];
+            if (el.checked) data[el.name].push(el.value);
+          }
+        } else {
+          data[el.name] = el.value;
+        }
+      });
+
+      const photoImg = document.getElementById('photoPreview');
+      if (photoImg && photoImg.src && photoImg.style.display !== 'none') {
+        data.photoDataUrl = photoImg.src;
+      } else {
+        data.photoDataUrl = '';
+      }
+
+      return data;
+    }
+
+    function populateFormData(data) {
+      clearFormFieldsOnly();
+      const form = document.getElementById('admissionForm');
+
+      form.querySelectorAll('input, select').forEach(el => {
+        if (!el.name || el.type === 'file') return;
+        if (el.matches('[placeholder="DD/MM/YYYY"]')) el.value = formatDateDMY(el.value);
+        if (el.type === 'radio') {
+          el.checked = (data[el.name] === el.value);
+        } else if (el.type === 'checkbox') {
+          if (el.id === 'sameAsPerm') {
+            el.checked = Boolean(data.sameAsPerm);
+          } else {
+            const arr = Array.isArray(data[el.name]) ? data[el.name] : [];
+            el.checked = arr.includes(el.value);
+          }
+        } else if (Object.prototype.hasOwnProperty.call(data, el.name)) {
+          el.value = data[el.name];
+        }
+      });
+
+      syncOfficeAutoFields(false);
+      const img = document.getElementById('photoPreview');
+      const placeholder = document.getElementById('photoPlaceholder');
+      if (data.photoDataUrl) {
+        img.src = data.photoDataUrl;
+        img.style.display = 'block';
+        placeholder.style.display = 'none';
+      } else {
+        img.src = '';
+        img.style.display = 'none';
+        placeholder.style.display = 'block';
+      }
+    }
+
+    function saveAdmissionForm() {
+      if (!currentSessionUser) return;
+      const payload = collectFormData();
+
+      if (!payload.studentNameBn || !payload.studentNameBn.trim()) {
+        alert('অনুগ্রহ করে শিক্ষার্থীর নাম (বাংলা) লিখুন।');
+        document.getElementById('studentNameBn').focus();
+        return;
+      }
+
+      if (!payload.targetClass || !CLASSES.includes(payload.targetClass)) {
+        alert('অনুগ্রহ করে "ভর্তিচ্ছু শ্রেণি" নির্বাচন করুন।');
+        document.getElementById('targetClass').focus();
+        return;
+      }
+
+      const students = getAllStudentsRaw();
+      if (currentEditingId) {
+        const idx = students.findIndex(s => s.id === currentEditingId);
+        if (idx !== -1) {
+          if (!canModifyStudentRecord(students[idx])) {
+            alert('আপনি শুধুমাত্র আপনার নিজ এন্ট্রিকৃত তথ্য সংরক্ষণ বা এডিট করতে পারবেন।');
+            return;
+          }
+          students[idx] = {
+            ...students[idx],
+            ...payload,
+            id: currentEditingId,
+            createdBy: students[idx].createdBy || currentSessionUser.userId,
+            updatedBy: currentSessionUser.userId,
+            updatedAt: new Date().toISOString()
+          };
+        }
+        saveStudents(students);
+        alert('শিক্ষার্থীর তথ্য সফলভাবে আপডেট (Save) হয়েছে!');
+        updateFormBanner('তথ্য সংরক্ষিত হয়েছে (' + payload.targetClass + ')।', 'info');
+      } else {
+        const newRecord = {
+          ...payload,
+          id: 'stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          createdBy: currentSessionUser.userId,
+          createdAt: new Date().toISOString()
+        };
+        students.push(newRecord);
+        currentEditingId = newRecord.id;
+        saveStudents(students);
+        alert('ভর্তি ফরমের তথ্য সফলভাবে Save হয়েছে এবং ' + payload.targetClass + ' শ্রেণির তালিকায় যুক্ত হয়েছে!');
+        updateFormBanner('রেকর্ড সংরক্ষিত (' + payload.targetClass + ' | ইউজার: ' + currentSessionUser.userId + ')।', 'info');
+      }
+    }
+
+    function editStudentRecord(id) {
+      const students = getAllStudentsRaw();
+      const record = students.find(s => s.id === id);
+      if (!record) return;
+
+      if (!canModifyStudentRecord(record)) {
+        alert('অনুমতি নেই: আপনি শুধুমাত্র আপনার নিজের এন্ট্রিকৃত শিক্ষার্থীর তথ্য এডিট করতে পারবেন।');
+        return;
+      }
+
+      hideAllMainViews();
+      document.getElementById('viewForm').style.display = 'block';
+      populateFormData(record);
+      currentEditingId = record.id;
+      setStudentEditableState(true);
+      updateFormBanner('শিক্ষার্থীর তথ্য এডিট মোড: ' + (record.studentNameBn || '') + ' (' + (record.targetClass || '') + ') — পরিবর্তন শেষে Save করুন।', 'editing');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteStudentRecord(id) {
+      const students = getAllStudentsRaw();
+      const record = students.find(s => s.id === id);
+      if (!record) return;
+
+      if (!canModifyStudentRecord(record)) {
+        alert('অনুমতি নেই: আপনি শুধুমাত্র আপনার নিজের এন্ট্রিকৃত শিক্ষার্থীর তথ্য ডিলিট করতে পারবেন।');
+        return;
+      }
+
+      const nameLabel = record.studentNameBn || 'এই শিক্ষার্থী';
+      if (!confirm('আপনি কি "' + nameLabel + '"-এর ভর্তি তথ্য স্থায়ীভাবে মুছে (Delete) ফেলতে চান?')) return;
+
+      const filtered = students.filter(s => s.id !== id);
+      saveStudents(filtered);
+
+      if (currentEditingId === id) {
+        currentEditingId = null;
+      }
+
+      if (document.getElementById('classListView').style.display !== 'none' && currentClassFilter) {
+        openClassList(currentClassFilter);
+      } else if (document.getElementById('surveyView').style.display !== 'none') {
+        openSurveyView();
+      } else if (document.getElementById('summaryView').style.display !== 'none') {
+        openSummaryView();
+      }
+    }
+
+    function enableStudentEditMode() {
+      if (document.getElementById('viewForm').style.display === 'none') {
+        hideAllMainViews();
+        document.getElementById('viewForm').style.display = 'block';
+      }
+      if (currentEditingId) {
+        const rec = getAllStudentsRaw().find(s => s.id === currentEditingId);
+        if (rec && !canModifyStudentRecord(rec)) {
+          alert('আপনি শুধুমাত্র আপনার নিজের এন্ট্রিকৃত রেকর্ড এডিট করতে পারবেন।');
+          return;
+        }
+      }
+      setStudentEditableState(true);
+      updateFormBanner('শিক্ষার্থীর তথ্য এডিট মোড সক্রিয় — ফর্মের তথ্য পরিবর্তন করে Save বাটনে ক্লিক করুন।', 'editing');
+    }
+
+    function setStudentEditableState(editable) {
+      isStudentEditable = editable;
+      const form = document.getElementById('admissionForm');
+      form.querySelectorAll('input, select').forEach(el => {
+        el.disabled = !editable;
+      });
+    }
+
+    // --- PAGE EDIT MODE WITH PASSWORD 20261315 ---
+    function promptEditPagePassword() {
+      if (!isAdmin()) {
+        alert('ইউজারদের জন্য পেইজ এডিট সুবিধা বন্ধ রাখা হয়েছে।');
+        return;
+      }
+      if (isPageEditable) {
+        disablePageEditMode();
+        return;
+      }
+      const entered = prompt('পেইজের তথ্য এডিট করার পাসওয়ার্ড লিখুন:');
+      if (entered === null) return;
+      if (entered.trim() !== PAGE_PASSWORD) {
+        alert('ভুল পাসওয়ার্ড! পেইজের তথ্য এডিট করার অনুমতি দেওয়া হয়নি।');
+        return;
+      }
+      enablePageEditMode();
+    }
+
+    function getEditablePageElements() {
+      return [
+        document.getElementById('editableFormBadge'),
+        document.getElementById('editableSchoolName'),
+        document.getElementById('editableSchoolMeta'),
+        document.getElementById('editableSchoolAddress')
+      ].filter(Boolean);
+    }
+
+    function enablePageEditMode() {
+      isPageEditable = true;
+      getEditablePageElements().forEach(el => {
+        el.contentEditable = 'true';
+        el.classList.add('page-editable-highlight');
+      });
+      document.getElementById('btnEditPage').textContent = 'পেইজ এডিট সংরক্ষণ (Lock)';
+      alert('পেইজ এডিট মোড চালু হয়েছে। বিদ্যালয়ের শিরোনাম ও তথ্য পরিবর্তন করে আবার বাটনে ক্লিক করে সংরক্ষণ করুন।');
+    }
+
+    function disablePageEditMode() {
+      isPageEditable = false;
+      const saved = {};
+      getEditablePageElements().forEach(el => {
+        el.contentEditable = 'false';
+        el.classList.remove('page-editable-highlight');
+        saved[el.id] = el.textContent.trim();
+      });
+      localStorage.setItem(STORAGE_KEYS.PAGE_TEXTS, JSON.stringify(saved));
+      document.getElementById('btnEditPage').textContent = 'Edit (পেইজ — 20261315)';
+      alert('পেইজের তথ্য সফলভাবে সংরক্ষণ ও লক করা হয়েছে।');
+    }
+
+    function applySavedPageTexts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.PAGE_TEXTS) || '{}');
+        Object.keys(saved).forEach(id => {
+          const el = document.getElementById(id);
+          if (el && saved[id]) {
+            el.textContent = saved[id];
+          }
+        });
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function updateFormBanner(text, mode) {
+      const banner = document.getElementById('formStatusBanner');
+      const textEl = document.getElementById('formStatusText');
+      const indEl = document.getElementById('editingRecordIndicator');
+      banner.className = 'status-banner ' + (mode || 'info');
+      textEl.textContent = text;
+      indEl.textContent = currentEditingId ? 'রেকর্ড আইডি: ' + currentEditingId : 'নতুন রেকর্ড';
+    }
+
+    // --- PRINT & PDF UTILITIES ---
+    function printCurrentView() {
+      const classVisible = document.getElementById('classListView').style.display !== 'none';
+      if (classVisible && currentClassFilter) {
+        exportClassToPDF();
+      } else {
+        window.print();
+      }
+    }
+
+    function exportToPDF() {
+      window.print();
+    }
+
+    function applySavedHeaderLogo() {
+      // লোগো স্থায়ীভাবে নির্ধারিত
+    }
+
+    function previewStudentPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('photoPreview');
+        const placeholder = document.getElementById('photoPlaceholder');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        placeholder.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function calculateAge() {
+      const dobVal = document.getElementById('dob').value;
+      if (!dobVal) return;
+
+      const dob = parseDateDMY(dobVal);
+      const today = new Date();
+      if (!dob || dob > today) return;
+
+      let years = today.getFullYear() - dob.getFullYear();
+      let months = today.getMonth() - dob.getMonth();
+      let days = today.getDate() - dob.getDate();
+
+      if (days < 0) {
+        const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+      }
+      if (months < 0) {
+        months += 12;
+        years--;
+      }
+
+      document.getElementById('ageYear').value = years;
+      document.getElementById('ageMonth').value = months;
+      document.getElementById('ageDay').value = days;
+    }
+
+    function copyPermanentToPresent() {
+      const checked = document.getElementById('sameAsPerm').checked;
+      const pairs = [
+        ['permHouse', 'presHouse'],
+        ['permVillage', 'presVillage'],
+        ['permPost', 'presPost'],
+        ['permUnion', 'presUnion'],
+        ['permWard', 'presWard'],
+        ['permUpazila', 'presUpazila'],
+        ['permDistrict', 'presDistrict']
+      ];
+      pairs.forEach(([src, dest]) => {
+        const srcEl = document.querySelector(`[name="${src}"]`);
+        const destEl = document.querySelector(`[name="${dest}"]`);
+        if (srcEl && destEl) {
+          destEl.value = checked ? srcEl.value : '';
+        }
+      });
+    }
+
+    function clearFormFieldsOnly() {
+      document.getElementById('admissionForm').reset();
+      document.getElementById('nationality').value = 'বাংলাদেশী';
+      document.getElementById('academicYear').value = '২০২৭';
+      document.getElementById('admissionDate').value = getTodayISO();
+      const declarationDate = document.getElementById('declarationDate');
+      if (declarationDate) declarationDate.value = getTodayISO();
+      document.getElementById('admissionNo').value = '';
+      document.getElementById('officeClass').value = '';
+      const img = document.getElementById('photoPreview');
+      const placeholder = document.getElementById('photoPlaceholder');
+      img.src = '';
+      img.style.display = 'none';
+      placeholder.style.display = 'block';
+    }
+
+    function resetFormData() {
+      if (!confirm('আপনি কি ফর্মের সকল তথ্য মুছে রিসেট করতে চান?')) return;
+      currentEditingId = null;
+      clearFormFieldsOnly();
+      setStudentEditableState(true);
+      updateFormBanner('ফর্ম রিসেট করা হয়েছে — নতুন শিক্ষার্থীর তথ্য লিখুন।', 'info');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    // --- THREE DOT MENU & EXCEL / PDF / SAMPLE HANDLERS ---
+    function toggleThreeDotMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('threeDotMenu');
+      if (!menu) return;
+      menu.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(event) {
+      const menu = document.getElementById('threeDotMenu');
+      const wrap = document.getElementById('classThreeDotWrap');
+      if (menu && menu.classList.contains('open')) {
+        if (!wrap || !wrap.contains(event.target)) {
+          menu.classList.remove('open');
+        }
+      }
+    });
+
+    function closeThreeDotMenu() {
+      const menu = document.getElementById('threeDotMenu');
+      if (menu) menu.classList.remove('open');
+    }
+
+    function getCurrentClassStudents() {
+      const cls = currentClassFilter || '';
+      return getAccessibleStudents().filter(s => s.targetClass === cls);
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? '');
+      if (/[",\n\r]/.test(str)) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    }
+
+    function downloadCSVFile(filename, rows) {
+      const bom = '\uFEFF';
+      const csvContent = bom + rows.map(r => r.map(csvEscape).join(',')).join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportClassToExcel() {
+      closeThreeDotMenu();
+      const cls = currentClassFilter || 'শ্রেণি';
+      const students = getCurrentClassStudents();
+      const headers = [
+        'ক্রমিক',
+        'ভর্তি নং',
+        'শিক্ষার্থীর নাম (বাংলা)',
+        'শিক্ষার্থীর নাম (ইংরেজি)',
+        'শ্রেণি',
+        'জন্ম তারিখ',
+        'লিঙ্গ',
+        'জন্ম নিবন্ধন নং',
+        'পিতার নাম',
+        'পিতার মোবাইল',
+        'মাতার নাম',
+        'মাতার মোবাইল',
+        'ঠিকানা',
+        'এন্ট্রিকৃত ইউজার'
+      ];
+
+      const rows = [headers];
+      students.forEach((st, idx) => {
+        const fullAddr = [st.permHouse, st.permVillage, st.permPost, st.permUnion, st.permUpazila, st.permDistrict]
+          .filter(Boolean).join(', ');
+        rows.push([
+          idx + 1,
+          st.admissionNo || '',
+          st.studentNameBn || '',
+          st.studentNameEn || '',
+          st.targetClass || cls,
+          st.dob || '',
+          st.gender || '',
+          st.birthRegNo || '',
+          st.fatherNameBn || '',
+          st.fatherMobile || '',
+          st.motherNameBn || '',
+          st.motherMobile || '',
+          fullAddr,
+          st.createdBy || ''
+        ]);
+      });
+
+      const safeCls = cls.replace(/\s+/g, '_');
+      downloadCSVFile(`Satirpara_GPS_${safeCls}_2027.csv`, rows);
+      alert(`${cls}-এর তালিকা Excel (.csv) ফাইল হিসেবে ডাউনলোড হয়েছে।`);
+    }
+
+    function exportClassToPDF() {
+      closeThreeDotMenu();
+      const cls = currentClassFilter || 'শ্রেণি';
+      const students = getCurrentClassStudents();
+      const printWin = window.open('', '_blank', 'width=950,height=700');
+      if (!printWin) {
+        window.print();
+        return;
+      }
+
+      const tableRowsHtml = students.length
+        ? students.map((st, idx) => {
+            const fullAddr = [st.permHouse, st.permVillage, st.permPost, st.permUnion, st.permUpazila, st.permDistrict]
+              .filter(Boolean).join(', ') || '—';
+            const pdfPhotoHtml = st.photoDataUrl
+              ? `<img src="${st.photoDataUrl}" alt="ছবি" style="width:32px;height:38px;object-fit:cover;border:1px solid #4b5563;display:block;margin:0 auto;">`
+              : '—';
+            return `<tr>
+              <td>${idx + 1}</td>
+              <td style="text-align:center;">${pdfPhotoHtml}</td>
+              <td>${escapeHtml(st.admissionNo || '—')}</td>
+              <td>${escapeHtml(st.studentNameBn || '—')}</td>
+              <td>${escapeHtml(st.studentNameEn || '—')}</td>
+              <td>${escapeHtml(st.targetClass || cls)}</td>
+              <td>${escapeHtml(st.dob || '—')}</td>
+              <td>${escapeHtml(st.gender || '—')}</td>
+              <td>${escapeHtml(st.birthRegNo || '—')}</td>
+              <td>${escapeHtml(st.fatherNameBn || '—')}</td>
+              <td>${escapeHtml(st.fatherMobile || '—')}</td>
+              <td>${escapeHtml(st.motherNameBn || '—')}</td>
+              <td>${escapeHtml(st.motherMobile || '—')}</td>
+              <td>${escapeHtml(fullAddr)}</td>
+              <td>${escapeHtml(st.createdBy || '—')}</td>
+            </tr>`;
+          }).join('')
+        : `<tr><td colspan="15" style="text-align:center;padding:14px;">এই শ্রেণিতে কোনো শিক্ষার্থীর তথ্য নেই।</td></tr>`;
+
+      printWin.document.write(`<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>${escapeHtml(cls)} — ভর্তিকৃত শিক্ষার্থীর তালিকা</title>
+<style>
+  @page { size: A4 landscape; margin: 1cm; }
+  body { font-family: "Kalpurush", "SolaimanLipi", Arial, sans-serif; font-size: 11px; color: #111827; }
+  h2, h3 { text-align: center; margin: 2px 0; color: #064e3b; }
+  p { text-align: center; margin: 2px 0 10px; font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #4b5563; padding: 4px 6px; text-align: left; }
+  th { background: #e5e7eb; font-weight: 700; }
+</style>
+</head>
+<body>
+  <h2>সাটিরপাড়া সরকারি প্রাথমিক বিদ্যালয়</h2>
+  <h3>${escapeHtml(cls)} — ভর্তিকৃত শিক্ষার্থীর তালিকা (শিক্ষাবর্ষ ২০২৭)</h3>
+  <p>বিজয়নগর, ব্রাহ্মণবাড়িয়া | প্রিন্টকারী ইউজার: ${escapeHtml(currentSessionUser?.userId || '')}</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ক্রমিক</th>
+        <th>ছবি</th>
+        <th>ভর্তি নং</th>
+        <th>শিক্ষার্থীর নাম (বাংলা)</th>
+        <th>শিক্ষার্থীর নাম (ইংরেজি)</th>
+        <th>শ্রেণি</th>
+        <th>জন্ম তারিখ</th>
+        <th>লিঙ্গ</th>
+        <th>জন্ম নিবন্ধন নং</th>
+        <th>পিতার নাম</th>
+        <th>পিতার মোবাইল</th>
+        <th>মাতার নাম</th>
+        <th>মাতার মোবাইল</th>
+        <th>ঠিকানা</th>
+        <th>এন্ট্রিকৃত ইউজার</th>
+      </tr>
+    </thead>
+    <tbody>${tableRowsHtml}</tbody>
+  </table>
+</body>
+</html>`);
+      printWin.document.close();
+      printWin.focus();
+      setTimeout(() => {
+        printWin.print();
+      }, 250);
+    }
+
+    function triggerImportFromExcel() {
+      closeThreeDotMenu();
+      const input = document.getElementById('excelImportInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function handleExcelImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !currentSessionUser) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = String(e.target.result || '').replace(/^\uFEFF/, '');
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) {
+          alert('ইমপোর্ট করার মতো পর্যাপ্ত ডেটা পাওয়া যায়নি। অনুগ্রহ করে Sample Excel File অনুযায়ী ফাইল তৈরি করুন।');
+          return;
+        }
+
+        const headers = parseCSVLine(lines[0]);
+        const findCol = (names) => headers.findIndex(h => names.some(n => h.toLowerCase().includes(n.toLowerCase())));
+
+        const idxAdmNo = findCol(['ভর্তি নং', 'admission', 'roll']);
+        const idxNameBn = findCol(['শিক্ষার্থীর নাম (বাংলা)', 'নাম (বাংলা)', 'name_bn', 'student']);
+        const idxNameEn = findCol(['শিক্ষার্থীর নাম (ইংরেজি)', 'নাম (ইংরেজি)', 'name_en']);
+        const idxClass = findCol(['শ্রেণি', 'class']);
+        const idxDob = findCol(['জন্ম তারিখ', 'dob', 'birth']);
+        const idxGender = findCol(['লিঙ্গ', 'gender']);
+        const idxBirthReg = findCol(['জন্ম নিবন্ধন', 'birth_reg', 'nid']);
+        const idxFather = findCol(['পিতার নাম', 'father']);
+        const idxFatherMob = findCol(['পিতার মোবাইল', 'father_mobile']);
+        const idxMother = findCol(['মাতার নাম', 'mother']);
+        const idxMotherMob = findCol(['মাতার মোবাইল', 'mother_mobile']);
+        const idxVillage = findCol(['ঠিকানা', 'গ্রাম', 'address', 'village']);
+
+        const students = getAllStudentsRaw();
+        let addedCount = 0;
+
+        for (let r = 1; r < lines.length; r++) {
+          const cols = parseCSVLine(lines[r]);
+          const nameBn = idxNameBn >= 0 ? (cols[idxNameBn] || '') : '';
+          if (!nameBn) continue;
+
+          const assignedClass = (idxClass >= 0 && cols[idxClass] && CLASSES.includes(cols[idxClass]))
+            ? cols[idxClass]
+            : (currentClassFilter || '১ম শ্রেণি');
+
+          const admNo = (idxAdmNo >= 0 && cols[idxAdmNo])
+            ? cols[idxAdmNo]
+            : generateClassAdmissionNo(assignedClass);
+
+          students.push({
+            id: 'stu_' + Date.now() + '_' + r + '_' + Math.random().toString(36).slice(2, 6),
+            createdBy: currentSessionUser.userId,
+            targetClass: assignedClass,
+            officeClass: assignedClass,
+            academicYear: '২০২৭',
+            admissionNo: admNo,
+            admissionDate: getTodayISO(),
+            studentNameBn: nameBn,
+            studentNameEn: idxNameEn >= 0 ? (cols[idxNameEn] || '').toUpperCase() : '',
+            dob: idxDob >= 0 ? (cols[idxDob] || '') : '',
+            gender: idxGender >= 0 ? (cols[idxGender] || '') : '',
+            birthRegNo: idxBirthReg >= 0 ? (cols[idxBirthReg] || '') : '',
+            fatherNameBn: idxFather >= 0 ? (cols[idxFather] || '') : '',
+            fatherMobile: idxFatherMob >= 0 ? (cols[idxFatherMob] || '') : '',
+            motherNameBn: idxMother >= 0 ? (cols[idxMother] || '') : '',
+            motherMobile: idxMotherMob >= 0 ? (cols[idxMotherMob] || '') : '',
+            permVillage: idxVillage >= 0 ? (cols[idxVillage] || '') : '',
+            createdAt: new Date().toISOString()
+          });
+          addedCount++;
+        }
+
+        if (addedCount === 0) {
+          alert('কোনো নতুন শিক্ষার্থীর রেকর্ড যুক্ত হয়নি। শিক্ষার্থীর নাম (বাংলা) কলামে তথ্য থাকা আবশ্যক।');
+          return;
+        }
+
+        saveStudents(students);
+        alert(`${addedCount} জন শিক্ষার্থীর তথ্য সফলভাবে ইমপোর্ট হয়েছে!`);
+        if (currentClassFilter) {
+          openClassList(currentClassFilter);
+        } else {
+          refreshMenuBadges();
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function downloadSampleExcelFile() {
+      closeThreeDotMenu();
+      const cls = currentClassFilter || '১ম শ্রেণি';
+      const prefix = getClassPrefix(cls);
+      const rows = [
+        [
+          'ক্রমিক',
+          'ভর্তি নং',
+          'শিক্ষার্থীর নাম (বাংলা)',
+          'শিক্ষার্থীর নাম (ইংরেজি)',
+          'শ্রেণি',
+          'জন্ম তারিখ',
+          'লিঙ্গ',
+          'জন্ম নিবন্ধন নং',
+          'পিতার নাম',
+          'পিতার মোবাইল',
+          'মাতার নাম',
+          'মাতার মোবাইল',
+          'ঠিকানা'
+        ],
+        [
+          1,
+          `${prefix}-২০২৭-001`,
+          'মো: আরিফ হোসেন',
+          'MD ARIF HOSSAIN',
+          cls,
+          '2020-05-12',
+          'ছেলে',
+          '20201319425100001',
+          'মো: করিম মিয়া',
+          '01711000001',
+          'মোছা: রহিমা বেগম',
+          '01811000001',
+          'সাটিরপাড়া, দাউদপুর, বিজয়নগর, ব্রাহ্মণবাড়িয়া'
+        ],
+        [
+          2,
+          `${prefix}-২০২৭-002`,
+          'সুমাইয়া আক্তার',
+          'SUMAIYA AKTER',
+          cls,
+          '2020-08-21',
+          'মেয়ে',
+          '20201319425100002',
+          'মো: রফিকুল ইসলাম',
+          '01711000002',
+          'মোছা: সালমা খাতুন',
+          '01811000002',
+          'সাটিরপাড়া, দাউদপুর, বিজয়নগর, ব্রাহ্মণবাড়িয়া'
+        ]
+      ];
+
+      const safeCls = cls.replace(/\s+/g, '_');
+      downloadCSVFile(`Sample_Satirpara_GPS_${safeCls}_2027.csv`, rows);
+      alert(`${cls}-এর জন্য Sample Excel File ডাউনলোড হয়েছে। এই ফাইল পূরণ করে Imprort from Excel ব্যবহার করতে পারেন।`);
+    }
+
+    function autoFormatDateInput(field) {
+      const digits = String(field.value || '').replace(/\D/g, '').slice(0, 8);
+      let formatted = '';
+      if (digits.length > 0) {
+        formatted = digits.slice(0, 2);
+      }
+      if (digits.length >= 3) {
+        formatted += '/' + digits.slice(2, 4);
+      } else if (digits.length === 2 && field.dataset.prevLen !== '3') {
+        formatted += '/';
+      }
+      if (digits.length >= 5) {
+        formatted += '/' + digits.slice(4, 8);
+      } else if (digits.length === 4 && field.dataset.prevLen !== '6') {
+        formatted += '/';
+      }
+      field.value = formatted;
+      field.dataset.prevLen = String(formatted.length);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('[placeholder="DD/MM/YYYY"]').forEach(el => {
+        el.setAttribute('maxlength', '10');
+      });
+      document.addEventListener('input', function(event) {
+        const field = event.target;
+        if (field && field.matches && field.matches('[placeholder="DD/MM/YYYY"]')) {
+          if (event.inputType && event.inputType.startsWith('delete')) {
+            field.dataset.prevLen = String(field.value.length);
+            return;
+          }
+          autoFormatDateInput(field);
+          if (field.id === 'dob' && field.value.length === 10) calculateAge();
+        }
+      });
+      document.addEventListener('focusout', function(event) {
+        const field = event.target;
+        if (field && field.matches && field.matches('[placeholder="DD/MM/YYYY"]')) {
+          field.value = formatDateDMY(field.value);
+          if (field.id === 'dob') calculateAge();
+        }
+      });
+      const targetClassEl = document.getElementById('targetClass');
+      if (targetClassEl) {
+        targetClassEl.addEventListener('change', function() {
+          syncOfficeAutoFields(true);
+        });
+      }
+      const admissionDateEl = document.getElementById('admissionDate');
+      if (admissionDateEl && !admissionDateEl.value) {
+        admissionDateEl.value = getTodayISO();
+      }
+    });
+
+    // Initialize users (ensures Admin 01732497281 / 131507 exists) and check active session
+    (function initApp() {
+      const users = getUsers();
+      try {
+        const session = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || 'null');
+        const matchedUser = session && session.userId
+          ? users.find(u => u.userId === session.userId)
+          : null;
+
+        if (matchedUser) {
+          enterAuthenticatedApp({
+            userId: matchedUser.userId,
+            fullName: matchedUser.fullName || '',
+            role: matchedUser.role || 'user'
+          });
+        } else {
+          document.getElementById('authOverlay').style.display = 'flex';
+          document.getElementById('appShell').style.display = 'none';
+          selectLoginMenu('user');
+        }
+      } catch (e) {
+        document.getElementById('authOverlay').style.display = 'flex';
+        document.getElementById('appShell').style.display = 'none';
+        selectLoginMenu('user');
+      }
+    })();
+  </script>
+</body>
+</html>
